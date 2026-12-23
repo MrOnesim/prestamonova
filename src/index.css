@@ -1,21 +1,162 @@
 ﻿@import "tailwindcss";
 
+/* ==========================================================================
+   Sistema de diseño editorial · inspirado en CreditoPlus
+   Crema cálida + azul noche + verde esmeralda / turquesa + oro
+   Tipografía: DM Serif Display (titulares) + Plus Jakarta Sans (interfaz)
+   ========================================================================== */
+@theme {
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "DM Serif Display", ui-serif, Georgia, serif;
+
+  /* Lienzo y texto */
+  --color-slate-50: #FAF7F2;
+  --color-slate-100: #F3EFE8;
+  --color-slate-200: #E4E9EE;
+  --color-slate-300: #CDD8E2;
+  --color-slate-400: #9BB0C2;
+  --color-slate-500: #70889D;
+  --color-slate-600: #556B80;
+  --color-slate-700: #354B62;
+  --color-slate-800: #0A1E35;
+  --color-slate-900: #040D1A;
+  --color-slate-950: #040D1A;
+
+  /* Azul institucional → azul noche */
+  --color-blue-50: #EAF4F7;
+  --color-blue-100: #D8EAF0;
+  --color-blue-200: #B5D9E2;
+  --color-blue-300: #82BFCE;
+  --color-blue-400: #4BA3B8;
+  --color-blue-500: #1B84A0;
+  --color-blue-600: #0A6E84;
+  --color-blue-700: #0A1E35;
+  --color-blue-800: #08182C;
+  --color-blue-900: #040D1A;
+  --color-blue-950: #040D1A;
+
+  /* Esmeralda / turquesa de marca */
+  --color-emerald-50: #E8F8F4;
+  --color-emerald-100: #D1F2E9;
+  --color-emerald-200: #A8E6D7;
+  --color-emerald-300: #5ED2B8;
+  --color-emerald-400: #33C4A8;
+  --color-emerald-500: #00B494;
+  --color-emerald-600: #009278;
+  --color-emerald-700: #007A66;
+  --color-emerald-800: #076354;
+  --color-emerald-900: #0A4E44;
+
+  /* Oro para el panel de resultado */
+  --color-amber-300: #FCD36A;
+  --color-amber-400: #F8C43E;
+  --color-amber-500: #F3B72B;
+
+  /* Marca */
+  --color-nova-950: #040D1A;
+  --color-nova-900: #0A1E35;
+  --color-nova-700: #0F2D4C;
+  --color-nova-500: #00B494;
+
+  --radius-4xl: 2rem;
+  --shadow-editorial: 0 24px 70px -40px rgba(4, 13, 26, 0.35);
+}
+
 @layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+  }
+
   body {
-    font-family: "Inter", system-ui, -apple-system, sans-serif;
+    font-family: var(--font-sans);
+    background-color: #FAF7F2;
+    color: #040D1A;
   }
 
   h1, h2, h3, h4, .font-display {
-    font-family: "Plus Jakarta Sans", "Inter", system-ui, sans-serif;
+    font-family: var(--font-display);
+    font-weight: 400 !important;
     letter-spacing: -0.02em;
+  }
+
+  /* Los títulos de interfaz compactos conservan la tipografía sans */
+  .font-ui {
+    font-family: var(--font-sans);
   }
 }
 
-.tabular-nums {
-  font-variant-numeric: tabular-nums;
+/* Pilula de etiqueta de sección */
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  border-radius: 9999px;
+  border: 1px solid rgba(10, 30, 53, 0.14);
+  background: #EAF1F4;
+  padding: 0.4rem 1rem;
+  font-family: var(--font-sans);
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #0A1E35;
 }
 
-/* Custom Fintech Range Slider */
+.eyebrow-dark {
+  border-color: rgba(255, 255, 255, 0.18);
+  background: rgba(255, 255, 255, 0.08);
+  color: #D8E8F2;
+}
+
+/* Botones píldora editoriales */
+.btn-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  border-radius: 9999px;
+  font-family: var(--font-sans);
+  font-weight: 700;
+  transition: transform 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+  cursor: pointer;
+}
+
+.btn-pill-primary {
+  background: linear-gradient(105deg, #00B494 0%, #33C4A8 100%);
+  color: #040D1A;
+  box-shadow: 0 12px 30px -12px rgba(0, 180, 148, 0.65);
+}
+
+.btn-pill-primary:hover {
+  background: linear-gradient(105deg, #009278 0%, #00B494 100%);
+  transform: translateY(-1px);
+  box-shadow: 0 16px 34px -12px rgba(0, 180, 148, 0.75);
+}
+
+.btn-pill-glass {
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  background: rgba(255, 255, 255, 0.12);
+  color: #FFFFFF;
+  backdrop-filter: blur(10px);
+}
+
+.btn-pill-glass:hover {
+  background: rgba(255, 255, 255, 0.22);
+  border-color: rgba(255, 255, 255, 0.85);
+  transform: translateY(-1px);
+}
+
+.btn-pill-navy {
+  background: #040D1A;
+  color: #FFFFFF;
+}
+
+.btn-pill-navy:hover {
+  background: #0A1E35;
+  transform: translateY(-1px);
+}
+
+/* Slider financeiro */
 input[type="range"].nova-slider {
   -webkit-appearance: none;
   appearance: none;
@@ -28,20 +169,19 @@ input[type="range"].nova-slider {
 input[type="range"].nova-slider::-webkit-slider-thumb {
   -webkit-appearance: none;
   appearance: none;
-  width: 24px;
-  height: 24px;
+  width: 26px;
+  height: 26px;
   border-radius: 50%;
   background: #ffffff;
-  border: 3px solid #1d4ed8;
-  box-shadow: 0 4px 12px rgba(29, 78, 216, 0.3);
+  border: 3px solid #00B494;
+  box-shadow: 0 4px 14px rgba(0, 146, 120, 0.35);
   cursor: grab;
-  transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
 }
 
 input[type="range"].nova-slider::-webkit-slider-thumb:hover {
   transform: scale(1.1);
-  border-color: #059669;
-  box-shadow: 0 6px 16px rgba(5, 150, 105, 0.35);
+  box-shadow: 0 6px 18px rgba(0, 146, 120, 0.5);
 }
 
 input[type="range"].nova-slider::-webkit-slider-thumb:active {
@@ -50,17 +190,31 @@ input[type="range"].nova-slider::-webkit-slider-thumb:active {
 }
 
 input[type="range"].nova-slider::-moz-range-thumb {
-  width: 24px;
-  height: 24px;
+  width: 26px;
+  height: 26px;
   border-radius: 50%;
   background: #ffffff;
-  border: 3px solid #1d4ed8;
-  box-shadow: 0 4px 12px rgba(29, 78, 216, 0.3);
+  border: 3px solid #00B494;
+  box-shadow: 0 4px 14px rgba(0, 146, 120, 0.35);
   cursor: grab;
-  transition: transform 0.15s ease, box-shadow 0.15s ease;
 }
 
-/* Animation pour le fade-in des éléments sélectionnés */
+/* Aparición suave al hacer scroll */
+@keyframes editorialReveal {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-reveal {
+  animation: editorialReveal 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
 @keyframes fadeIn {
   from {
     opacity: 0;
@@ -76,14 +230,9 @@ input[type="range"].nova-slider::-moz-range-thumb {
   animation: fadeIn 0.28s ease-out forwards;
 }
 
-/* Pulse animation pour les effets de glow */
 @keyframes pulse {
-  0%, 100% {
-    opacity: 1;
-  }
-  50% {
-    opacity: 0.5;
-  }
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
 }
 
 .animate-pulse {
@@ -92,4 +241,8 @@ input[type="range"].nova-slider::-moz-range-thumb {
 
 .delay-1000 {
   animation-delay: 1s;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
 }

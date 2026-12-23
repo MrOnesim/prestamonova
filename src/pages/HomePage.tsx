@@ -1,463 +1,778 @@
-﻿import React from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { useMediaQuery } from 'react-responsive';
 import {
   ArrowRight,
-  User,
-  Briefcase,
-  ShieldCheck,
-  Percent,
-  Lock,
-  ChevronRight,
-  Clock,
-  Star,
+  ArrowUpRight,
+  BadgeCheck,
   CheckCircle2,
+  ChevronDown,
+  Clock,
+  FileCheck2,
+  Headphones,
+  Landmark,
+  Lock,
+  Percent,
+  ShieldCheck,
+  Star,
+  UserCheck,
 } from 'lucide-react';
-import { OfficialCardsShowcase } from '../components/OfficialCardsShowcase';
-import { CONTACT, NOVA_TESTIMONIALS, NOVA_FAQS } from '../data/loanData';
-import { MobileHomeRedesign } from '../components/MobileHomeRedesign';
+import { EditorialSimulator } from '../components/EditorialSimulator';
+import { WhatsAppIcon } from '../components/Navbar';
+import {
+  CONTACT,
+  LoanPurposeId,
+  LoanProfileId,
+  LoanSegment,
+  NOVA_FAQS,
+  NOVA_TESTIMONIALS,
+} from '../data/loanData';
 
 interface HomePageProps {
   onOpenApply: () => void;
+  onOpenApplyWith?: (params: {
+    segment: LoanSegment;
+    profileId: LoanProfileId;
+    amount: number;
+    months: number;
+    purposeId: LoanPurposeId;
+  }) => void;
+  onOpenAmortization?: (
+    amount: number,
+    months: number,
+    tin: number,
+    purposeLabel: string
+  ) => void;
 }
 
-// ============================================================================
-// COMPOSANT DESKTOP ORIGINAL (inchangé)
-// ============================================================================
-const DesktopHomePage: React.FC<HomePageProps> = ({ onOpenApply }) => {
+const HERO_IMAGE =
+  'https://images.pexels.com/photos/4247819/pexels-photo-4247819.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=1400&w=2000';
+
+const PROJECTS = [
+  {
+    label: 'Obras y reformas',
+    from: 'desde 1.000 €',
+    image:
+      'https://images.pexels.com/photos/1643383/pexels-photo-1643383.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=700&w=1000',
+    purpose: 'trabajos' as LoanPurposeId,
+  },
+  {
+    label: 'Compra de un vehículo',
+    from: 'desde 5.000 €',
+    image:
+      'https://images.pexels.com/photos/210019/pexels-photo-210019.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=700&w=1000',
+    purpose: 'vehiculo' as LoanPurposeId,
+  },
+  {
+    label: 'Lanzar tu actividad',
+    from: 'desde 25.000 €',
+    image:
+      'https://images.pexels.com/photos/7857531/pexels-photo-7857531.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=700&w=1000',
+    purpose: 'tesoreria' as LoanPurposeId,
+    segment: 'empresa' as LoanSegment,
+  },
+  {
+    label: 'Consolidar tus créditos',
+    from: 'hasta 50.000 €',
+    image:
+      'https://images.pexels.com/photos/7579203/pexels-photo-7579203.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=700&w=1000',
+    purpose: 'reunificacion' as LoanPurposeId,
+  },
+];
+
+const ADVANTAGES = [
+  {
+    icon: Clock,
+    title: 'Respuesta en 1 día hábil',
+    description:
+      'Un asesor estudia tu solicitud y te da una respuesta de principio en menos de 24 horas, sin desplazamientos.',
+  },
+  {
+    icon: ShieldCheck,
+    title: 'Seguridad y confidencialidad',
+    description:
+      'Datos cifrados y verificación 100% online. Solo pedimos tu DNI después de que decidas seguir adelante.',
+  },
+  {
+    icon: Percent,
+    title: 'Tipo fijo garantizado',
+    description:
+      'Tu TIN y tu cuota mensual no cambian en ningún momento. Sin sorpresas ni revisiones a tipo variable.',
+  },
+  {
+    icon: BadgeCheck,
+    title: 'Sin aval ni fiador',
+    description:
+      'Evaluamos tu capacidad de pago directamente. No necesitas garantes ni cambiar la domiciliación de tu nómina.',
+  },
+  {
+    icon: Headphones,
+    title: 'Un asesor dedicado',
+    description:
+      'Una persona localizable por WhatsApp o teléfono te acompaña desde la simulación hasta la firma electrónica.',
+  },
+  {
+    icon: FileCheck2,
+    title: 'Cero comisiones ocultas',
+    description:
+      '0 € de comisión de apertura y 0% de penalización por amortización anticipada, total o parcial.',
+  },
+];
+
+const STEPS = [
+  {
+    number: '01',
+    title: 'Simula en 30 segundos',
+    description:
+      'Ajusta importe, plazo y perfil. Verás tu cuota fija, el TIN, el TAE y el coste total al instante.',
+  },
+  {
+    number: '02',
+    title: 'Completa la solicitud',
+    description:
+      'Envía tus datos básicos online o por WhatsApp. Sin papeleo ni envíos postales.',
+  },
+  {
+    number: '03',
+    title: 'Recibe tu respuesta',
+    description:
+      'Estudiamos tu expediente y te contactamos en 1 día hábil con las condiciones definitivas.',
+  },
+  {
+    number: '04',
+    title: 'Firma y recibe el dinero',
+    description:
+      'Firma electrónicamente y recibe la transferencia en tu cuenta habitual en 24-48 horas.',
+  },
+];
+
+const STATS = [
+  { target: 50000, prefix: '', suffix: ' €', format: true, label: 'Importe máximo · Personal' },
+  { target: 1500000, prefix: '', suffix: ' €', format: true, label: 'Financiación máxima · Empresa' },
+  { target: 24, prefix: '', suffix: ' h', format: false, label: 'Respuesta de principio' },
+  { target: 84, prefix: '', suffix: ' m', format: false, label: 'Plazo máximo · Personal' },
+];
+
+function useInView<T extends HTMLElement>(threshold = 0.12) {
+  const ref = useRef<T | null>(null);
+  const [visible, setVisible] = useState(false);
+  useEffect(() => {
+    const node = ref.current;
+    if (!node) return;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setVisible(true);
+          observer.disconnect();
+        }
+      },
+      { threshold }
+    );
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, [threshold]);
+  return { ref, visible };
+}
+
+const Reveal: React.FC<{ children: React.ReactNode; className?: string }> = ({
+  children,
+  className = '',
+}) => {
+  const { ref, visible } = useInView<HTMLDivElement>();
   return (
-    <div className="space-y-0">
-      {/* Hero Section */}
-      <section className="relative overflow-hidden bg-gradient-to-br from-[#0B1F3A] via-[#0F294E] to-[#13386B] text-white py-16 lg:py-24">
+    <div
+      ref={ref}
+      className={`transition-all duration-700 ease-out ${
+        visible ? 'translate-y-0 opacity-100' : 'translate-y-6 opacity-0'
+      } ${className}`}
+    >
+      {children}
+    </div>
+  );
+};
+
+const StatCounter: React.FC<{
+  target: number;
+  prefix: string;
+  suffix: string;
+  format: boolean;
+  label: string;
+  active: boolean;
+}> = ({ target, prefix, suffix, format, label, active }) => {
+  const [value, setValue] = useState(0);
+
+  useEffect(() => {
+    if (!active) return;
+    const duration = 1300;
+    const start = performance.now();
+    let frame = 0;
+    const tick = (now: number) => {
+      const progress = Math.min((now - start) / duration, 1);
+      const eased = 1 - Math.pow(1 - progress, 3);
+      setValue(Math.round(target * eased));
+      if (progress < 1) frame = requestAnimationFrame(tick);
+    };
+    frame = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(frame);
+  }, [active, target]);
+
+  const formatted = format
+    ? value.toLocaleString('es-ES')
+    : value.toString();
+
+  return (
+    <div className="text-center">
+      <p className="tabular-nums font-display text-2xl text-[#33C4A8] sm:text-4xl lg:text-6xl">
+        {prefix}
+        {formatted}
+        {suffix}
+      </p>
+      <p className="mt-3 font-sans text-[10px] font-bold uppercase tracking-[0.12em] text-[#A3BFD6] sm:text-xs sm:tracking-[0.14em]">
+        {label}
+      </p>
+    </div>
+  );
+};
+
+export const HomePage: React.FC<HomePageProps> = ({
+  onOpenApply,
+  onOpenApplyWith,
+  onOpenAmortization,
+}) => {
+  const [openFaq, setOpenFaq] = useState<string | null>(NOVA_FAQS[0].id);
+  const stats = useInView<HTMLDivElement>(0.2);
+
+  const applyWith = (purpose: LoanPurposeId, segment: LoanSegment = 'personal') =>
+    onOpenApplyWith?.({
+      segment,
+      profileId: 'estandar',
+      amount: segment === 'empresa' ? 150000 : 10000,
+      months: segment === 'empresa' ? 48 : 24,
+      purposeId: purpose,
+    }) ?? onOpenApply();
+
+  const amortization =
+    onOpenAmortization ??
+    (() => {
+      onOpenApply();
+    });
+
+  return (
+    <div>
+      {/* ============================ HERO ============================ */}
+      <section
+        id="inicio"
+        className="relative flex min-h-[92vh] items-center overflow-hidden bg-[#040D1A] pt-28 pb-16 text-white sm:min-h-[860px]"
+      >
+        <img
+          src={HERO_IMAGE}
+          alt="Pareja planificando su próximo proyecto con Prestamo Nova"
+          className="absolute inset-0 h-full w-full object-cover object-center"
+          loading="eager"
+        />
+        <div className="absolute inset-0 bg-[#040D1A]/55" />
         <div
-          className="pointer-events-none absolute inset-0 opacity-20"
+          className="absolute inset-0"
           style={{
             backgroundImage:
-              'radial-gradient(circle at 18% 18%, rgba(56, 189, 248, 0.35), transparent 45%), radial-gradient(circle at 82% 78%, rgba(16, 185, 129, 0.32), transparent 45%)',
+              'linear-gradient(180deg, rgba(4,13,26,0.45) 0%, rgba(4,13,26,0.62) 55%, rgba(4,13,26,0.9) 100%)',
           }}
         />
-        <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12">
-            {/* Left Content */}
-            <div className="lg:col-span-7 space-y-6">
-              <div className="inline-flex items-center gap-2 rounded-full border border-sky-400/30 bg-white/10 px-4 py-1.5 text-xs sm:text-sm font-semibold text-sky-200 backdrop-blur-sm">
-                <CheckCircle2 className="h-4 w-4 text-emerald-400" />
-                {/* Soluciones financieras transparentes y a tu medida removed */}
-              </div>
 
-              <h1 className="font-display text-3xl font-extrabold leading-[1.1] tracking-tight text-white sm:text-4xl lg:text-5xl">
-                Obtén el préstamo que necesitas con{' '}
-                <span className="bg-gradient-to-r from-emerald-300 to-sky-300 bg-clip-text text-transparent">
-                  condiciones competitivas
-                </span>
-              </h1>
+        <div className="relative mx-auto w-full max-w-5xl px-4 text-center sm:px-8">
+          <span className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-1.5 font-sans text-[11px] font-bold uppercase tracking-[0.16em] text-white/90 backdrop-blur-sm">
+            <span className="h-2 w-2 rounded-full bg-[#33C4A8]" />
+            Financiación 100% online · España
+          </span>
 
-              <p className="max-w-2xl text-base leading-relaxed text-slate-200 sm:text-lg">
-                Solicita tu préstamo personal o la financiación de tu negocio con las
-                mejores condiciones del mercado. Respuesta rápida en menos de 24 horas,
-                proceso 100% online y sin letra pequeña.
-              </p>
+          <h1 className="animate-reveal mt-8 text-4xl leading-[1.03] text-white sm:text-5xl md:text-6xl lg:text-7xl">
+            Préstamo personal
+            <br />
+            <span className="text-[#33C4A8]">con condiciones claras</span>
+          </h1>
 
-              {/* Two Product Cards Selector */}
-              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 pt-2">
-                <Link
-                  to="/prestamo-personal"
-                  className="group rounded-2xl border border-white/20 bg-white/10 p-5 backdrop-blur-md transition-all hover:bg-white/20 hover:border-emerald-400"
-                >
-                  <div className="flex items-center justify-between">
-                    <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-blue-500/20 text-sky-300">
-                      <User className="h-5 w-5" />
-                    </div>
-                    <span className="rounded-full bg-emerald-400/20 px-2.5 py-0.5 text-xs font-bold text-emerald-300">
-                      Hasta 50.000 €
-                    </span>
-                  </div>
-                  <h3 className="mt-3 font-display text-lg font-bold text-white group-hover:text-emerald-300 transition-colors">
-                    Préstamo Personal
-                  </h3>
-                  <p className="mt-1 text-xs text-slate-300 leading-relaxed">
-                    Reformas, coches, salud, estudios o unificación sin aval y cuota fija.
-                  </p>
-                  <div className="mt-3 flex items-center gap-1.5 text-xs font-bold text-sky-300 group-hover:translate-x-1 transition-transform">
-                    <span>Ver condiciones particulares</span>
-                    <ArrowRight className="h-3.5 w-3.5" />
-                  </div>
-                </Link>
+          <p className="animate-reveal mx-auto mt-7 max-w-3xl font-sans text-base leading-relaxed text-white/90 sm:text-xl">
+            De 1.000 € a 50.000 € a tipo fijo, sin aval y sin comisión de apertura.
+            Crédito ofrecido y concedido en 24 horas, a la demanda. Y hasta 1.500.000 €
+            para tu empresa. La oferta definitiva depende del estudio de tu expediente.
+          </p>
 
-                <Link
-                  to="/prestamo-empresa"
-                  className="group rounded-2xl border border-white/20 bg-white/10 p-5 backdrop-blur-md transition-all hover:bg-white/20 hover:border-emerald-400"
-                >
-                  <div className="flex items-center justify-between">
-                    <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-500/20 text-emerald-300">
-                      <Briefcase className="h-5 w-5" />
-                    </div>
-                    <span className="rounded-full bg-blue-400/20 px-2.5 py-0.5 text-xs font-bold text-sky-300">
-                      Hasta 1.500.000 €
-                    </span>
-                  </div>
-                  <h3 className="mt-3 font-display text-lg font-bold text-white group-hover:text-emerald-300 transition-colors">
-                    Préstamo Empresa
-                  </h3>
-                  <p className="mt-1 text-xs text-slate-300 leading-relaxed">
-                    Circulante, maquinaria, expansión y carencia inicial de hasta 6 meses.
-                  </p>
-                  <div className="mt-3 flex items-center gap-1.5 text-xs font-bold text-emerald-300 group-hover:translate-x-1 transition-transform">
-                    <span>Ver privilegios empresa</span>
-                    <ArrowRight className="h-3.5 w-3.5" />
-                  </div>
-                </Link>
-              </div>
+          <div className="mt-9 flex flex-col items-center justify-center gap-3.5 sm:flex-row">
+            <a href="#simulador" className="btn-pill btn-pill-primary px-8 py-4 text-base">
+              <span>Iniciar la simulación</span>
+              <ArrowRight className="h-5 w-5" />
+            </a>
+            <button
+              type="button"
+              onClick={onOpenApply}
+              className="btn-pill btn-pill-glass px-8 py-4 text-base cursor-pointer"
+            >
+              Hacer mi solicitud
+            </button>
+          </div>
 
-              {/* CTAs */}
-              <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-2">
-                <button
-                  type="button"
-                  onClick={onOpenApply}
-                  className="inline-flex items-center justify-center gap-2 rounded-xl bg-emerald-500 px-6 py-4 text-base font-bold text-[#07192B] shadow-lg shadow-emerald-500/25 hover:bg-emerald-400 transition-all cursor-pointer"
-                >
-                  <span>Solicitar Préstamo Ahora</span>
-                  <ArrowRight className="h-5 w-5" />
-                </button>
-                <Link
-                  to="/simulador"
-                  className="inline-flex items-center justify-center gap-2 rounded-xl border border-white/25 bg-white/10 px-6 py-4 text-base font-semibold text-white hover:bg-white/15 transition-all"
-                >
-                  <span>Abrir Simulador de Cuotas</span>
-                </Link>
-              </div>
+          <div className="mt-9 flex flex-wrap items-center justify-center gap-2.5">
+            {[
+              { icon: ShieldCheck, text: 'Seguridad bancaria' },
+              { icon: Landmark, text: 'Sin aval ni fiador' },
+              { icon: Clock, text: 'Crédito en 24 h' },
+            ].map(({ icon: Icon, text }) => (
+              <span
+                key={text}
+                className="inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-white/5 px-3.5 py-2 font-sans text-xs font-semibold text-white/85 backdrop-blur-sm"
+              >
+                <Icon className="h-3.5 w-3.5 text-[#33C4A8]" />
+                {text}
+              </span>
+            ))}
+          </div>
 
-              {/* Trust Footer */}
-              <div className="flex flex-wrap items-center gap-x-6 gap-y-2 border-t border-white/15 pt-5 text-xs text-slate-300">
-                <span className="inline-flex items-center gap-1.5">
-                  <ShieldCheck className="h-4 w-4 text-emerald-400" />
-                  Sin cambiar de banco
-                </span>
-                <span className="inline-flex items-center gap-1.5">
-                  <Lock className="h-4 w-4 text-sky-400" />
-                  Cancelación anticipada 0 €
-                </span>
-                <span className="inline-flex items-center gap-1.5">
-                  <Percent className="h-4 w-4 text-emerald-400" />
-                  TIN fijo durante todo el plazo
+          <p className="mt-6 font-sans text-xs text-white/60">
+            Simulación gratuita, sin compromiso
+          </p>
+
+          {/* Miniaturas de proyectos, como en la referencia */}
+          <div className="mt-12 hidden items-center justify-center gap-3 sm:flex">
+            {[
+              'Un hogar renovado',
+              'Tu próximo vehículo',
+              'Un proyecto que arranca',
+            ].map((caption, i) => (
+              <div
+                key={caption}
+                className="flex items-center gap-2.5 rounded-full border border-white/15 bg-white/10 px-3 py-1.5 backdrop-blur-md"
+              >
+                <img
+                  src={PROJECTS[i].image}
+                  alt=""
+                  className="h-7 w-7 rounded-full object-cover"
+                  loading="lazy"
+                />
+                <span className="font-sans text-[11px] font-semibold text-white/85">
+                  {caption}
                 </span>
               </div>
-            </div>
-
-            {/* Right Photo Preview */}
-            <div className="lg:col-span-5">
-              <div className="relative mx-auto max-w-md">
-                <div className="relative overflow-hidden rounded-3xl border border-white/15 shadow-2xl">
-                  <img
-                    src="https://images.pexels.com/photos/4247819/pexels-photo-4247819.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=1200&w=800"
-                    alt="Prestamo Nova - Financiación en España"
-                    className="h-[430px] w-full object-cover sm:h-[480px]"
-                    loading="eager"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#0B1F3A] via-[#0B1F3A]/20 to-transparent" />
-                  <div className="absolute inset-x-5 bottom-5 rounded-2xl border border-white/20 bg-white/10 p-4 text-white backdrop-blur-md">
-                    <div className="flex items-center justify-between">
-                      <div>
-                        <span className="text-[11px] font-semibold uppercase tracking-wider text-slate-200">
-                          Respuesta Rápida
-                        </span>
-                        <div className="font-display text-xl font-extrabold text-white">
-                          En menos de 24 horas
-                        </div>
-                      </div>
-                      <Link
-                        to="/contacto"
-                        className="rounded-xl bg-emerald-500 px-3.5 py-2 text-xs font-bold text-[#07192B] hover:bg-emerald-400 transition-colors"
-                      >
-                        Hablar con asesor
-                      </Link>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
+            ))}
           </div>
         </div>
       </section>
 
-      {/* Official 5 Cards Showcase */}
-      <OfficialCardsShowcase onOpenApply={onOpenApply} />
-
-      {/* Quick Access Grid to Multi-Page Sections */}
-      <section className="bg-white py-16 sm:py-20">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-2xl mx-auto">
-            <span className="inline-block rounded-full bg-blue-50 px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-blue-700">
-              Explora Nuestro Sitio
-            </span>
-            <h2 className="mt-3 font-display text-3xl font-extrabold text-[#0A2540] sm:text-4xl">
-              Nuestras Páginas y Servicios Especializados
-            </h2>
-            <p className="mt-3 text-base text-slate-600">
-              Cada necesidad financiera tiene su propio espacio detallado con
-              condiciones claras y transparentes.
+      {/* ======================== BANDA DE AVISO ======================== */}
+      <section className="bg-[#FAF7F2] px-4 py-8 sm:px-8">
+        <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 rounded-3xl border border-[#0A1E35]/10 bg-white px-6 py-5 text-center shadow-xs sm:flex-row sm:text-left">
+          <div>
+            <p className="font-sans text-[11px] font-extrabold uppercase tracking-[0.16em] text-[#007A66]">
+              Crédito en 24 horas · Respuesta inmediata
+            </p>
+            <p className="mt-1 font-display text-xl text-[#040D1A] sm:text-2xl">
+              Préstamos personales respaldados por condiciones transparentes y tipo fijo.
             </p>
           </div>
+          <a
+            href="#simulador"
+            className="btn-pill btn-pill-primary shrink-0 px-6 py-3 text-sm"
+          >
+            Solicitar ahora <ArrowRight className="h-4 w-4" />
+          </a>
+        </div>
+      </section>
 
-          <div className="mt-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            <Link
-              to="/prestamo-personal"
-              className="group rounded-2xl border border-slate-200 bg-slate-50/50 p-7 transition-all hover:border-blue-300 hover:bg-white hover:shadow-lg"
-            >
-              <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-blue-100 text-blue-700">
-                <User className="h-6 w-6" />
-              </div>
-              <h3 className="mt-4 font-display text-xl font-bold text-[#0A2540] group-hover:text-blue-700 transition-colors">
-                Página: Préstamo Personal
-              </h3>
-              <p className="mt-2 text-sm text-slate-600 leading-relaxed">
-                Descubre los 6 destinos de financiación para particulares: reformas,
-                compra de vehículo, reunificación, salud y estudios.
-              </p>
-              <div className="mt-4 inline-flex items-center gap-1 text-sm font-bold text-blue-700 group-hover:gap-2 transition-all">
-                <span>Acceder a Préstamos Personales</span>
-                <ChevronRight className="h-4 w-4" />
-              </div>
-            </Link>
+      {/* ========================= SIMULADOR ========================= */}
+      <EditorialSimulator
+        onOpenApplyWith={
+          onOpenApplyWith ??
+          (() => onOpenApply())
+        }
+        onOpenAmortization={amortization}
+      />
 
-            <Link
-              to="/prestamo-empresa"
-              className="group rounded-2xl border border-slate-200 bg-slate-50/50 p-7 transition-all hover:border-emerald-300 hover:bg-white hover:shadow-lg"
+      {/* ======================== TUS PROYECTOS ======================== */}
+      <section className="bg-white px-4 py-20 sm:px-8 lg:py-28">
+        <div className="mx-auto max-w-7xl">
+          <Reveal className="flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
+            <div className="max-w-2xl">
+              <span className="eyebrow">Tus proyectos</span>
+              <h2 className="mt-5 text-4xl leading-[1.08] text-[#040D1A] sm:text-5xl lg:text-6xl">
+                Una financiación para cada etapa de tu vida
+              </h2>
+            </div>
+            <a
+              href="#simulador"
+              className="inline-flex items-center gap-2 font-sans text-sm font-extrabold text-[#007A66] hover:text-[#040D1A] transition-colors"
             >
-              <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-emerald-100 text-emerald-700">
-                <Briefcase className="h-6 w-6" />
-              </div>
-              <h3 className="mt-4 font-display text-xl font-bold text-[#0A2540] group-hover:text-emerald-700 transition-colors">
-                Página: Préstamo Empresa
-              </h3>
-              <p className="mt-2 text-sm text-slate-600 leading-relaxed">
-                Línea de hasta 1.500.000 € para autónomos y sociedades: tipos preferentes,
-                carencia de hasta 6 meses y asesor dedicado.
-              </p>
-              <div className="mt-4 inline-flex items-center gap-1 text-sm font-bold text-emerald-700 group-hover:gap-2 transition-all">
-                <span>Acceder a Financiación Empresa</span>
-                <ChevronRight className="h-4 w-4" />
-              </div>
-            </Link>
+              Simular mi proyecto <ArrowRight className="h-4 w-4" />
+            </a>
+          </Reveal>
 
-            <Link
-              to="/simulador"
-              className="group rounded-2xl border border-slate-200 bg-slate-50/50 p-7 transition-all hover:border-blue-300 hover:bg-white hover:shadow-lg"
-            >
-              <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-blue-100 text-blue-700">
-                <Percent className="h-6 w-6" />
-              </div>
-              <h3 className="mt-4 font-display text-xl font-bold text-[#0A2540] group-hover:text-blue-700 transition-colors">
-                Página: Simulador Financiero
-              </h3>
-              <p className="mt-2 text-sm text-slate-600 leading-relaxed">
-                Calcula tu cuota exacta al instante con tabla de amortización completa y
-                opción de exportación en CSV.
-              </p>
-              <div className="mt-4 inline-flex items-center gap-1 text-sm font-bold text-blue-700 group-hover:gap-2 transition-all">
-                <span>Calcular Cuotas Ahora</span>
-                <ChevronRight className="h-4 w-4" />
-              </div>
-            </Link>
-
-            <Link
-              to="/ventajas"
-              className="group rounded-2xl border border-slate-200 bg-slate-50/50 p-7 transition-all hover:border-blue-300 hover:bg-white hover:shadow-lg"
-            >
-              <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-sky-100 text-sky-700">
-                <ShieldCheck className="h-6 w-6" />
-              </div>
-              <h3 className="mt-4 font-display text-xl font-bold text-[#0A2540] group-hover:text-blue-700 transition-colors">
-                Página: Ventajas y Garantías
-              </h3>
-              <p className="mt-2 text-sm text-slate-600 leading-relaxed">
-                Nuestros principios de transparencia: 0€ de comisión de apertura,
-                cancelación anticipada gratuita y sin letra pequeña.
-              </p>
-              <div className="mt-4 inline-flex items-center gap-1 text-sm font-bold text-blue-700 group-hover:gap-2 transition-all">
-                <span>Conocer nuestras ventajas</span>
-                <ChevronRight className="h-4 w-4" />
-              </div>
-            </Link>
-
-            <Link
-              to="/opiniones"
-              className="group rounded-2xl border border-slate-200 bg-slate-50/50 p-7 transition-all hover:border-blue-300 hover:bg-white hover:shadow-lg"
-            >
-              <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-amber-100 text-amber-700">
-                <Star className="h-6 w-6" />
-              </div>
-              <h3 className="mt-4 font-display text-xl font-bold text-[#0A2540] group-hover:text-blue-700 transition-colors">
-                Página: Opiniones y Clientes
-              </h3>
-              <p className="mt-2 text-sm text-slate-600 leading-relaxed">
-                Lee los testimonios reales de clientes que ya han financiado sus
-                proyectos personales y negocios en España.
-              </p>
-              <div className="mt-4 inline-flex items-center gap-1 text-sm font-bold text-blue-700 group-hover:gap-2 transition-all">
-                <span>Ver testimonios</span>
-                <ChevronRight className="h-4 w-4" />
-              </div>
-            </Link>
-
-            <Link
-              to="/contacto"
-              className="group rounded-2xl border border-slate-200 bg-slate-50/50 p-7 transition-all hover:border-emerald-300 hover:bg-white hover:shadow-lg"
-            >
-              <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-emerald-100 text-emerald-700">
-                <Clock className="h-6 w-6" />
-              </div>
-              <h3 className="mt-4 font-display text-xl font-bold text-[#0A2540] group-hover:text-emerald-700 transition-colors">
-                Página: Contacto & WhatsApp
-              </h3>
-              <p className="mt-2 text-sm text-slate-600 leading-relaxed">
-                Escríbenos directamente a través de WhatsApp o por correo electrónico.
-                Respuesta garantizada en menos de 24 horas.
-              </p>
-              <div className="mt-4 inline-flex items-center gap-1 text-sm font-bold text-emerald-700 group-hover:gap-2 transition-all">
-                <span>Contactar ahora</span>
-                <ChevronRight className="h-4 w-4" />
-              </div>
-            </Link>
+          <div className="mt-11 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            {PROJECTS.map((project) => (
+              <Reveal key={project.label}>
+                <button
+                  type="button"
+                  onClick={() => applyWith(project.purpose, project.segment)}
+                  className="group relative block aspect-[3/4] w-full overflow-hidden rounded-3xl text-left cursor-pointer"
+                >
+                  <img
+                    src={project.image}
+                    alt={project.label}
+                    loading="lazy"
+                    className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#040D1A]/90 via-[#040D1A]/20 to-transparent" />
+                  <div className="absolute inset-x-0 bottom-0 p-6 text-white">
+                    <p className="font-display text-2xl leading-tight">
+                      {project.label}
+                    </p>
+                    <p className="mt-1.5 font-sans text-sm font-semibold text-[#33C4A8]">
+                      {project.from}
+                    </p>
+                    <span className="mt-3 inline-flex items-center gap-1 font-sans text-xs font-bold text-white/80 transition-transform group-hover:translate-x-1">
+                      Simular <ArrowUpRight className="h-3.5 w-3.5" />
+                    </span>
+                  </div>
+                </button>
+              </Reveal>
+            ))}
           </div>
         </div>
       </section>
 
-      {/* Testimonials Preview Band */}
-      <section className="bg-slate-50 py-16 border-y border-slate-200">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-4">
-            <div>
-              <span className="text-xs font-bold uppercase tracking-wider text-blue-700">
-                Testimonios Reales
-              </span>
-              <h2 className="mt-2 font-display text-2xl sm:text-3xl font-extrabold text-[#0A2540]">
-                Clientes satisfechos en toda España
+      {/* ==================== POR QUÉ PRESTAMO NOVA ==================== */}
+      <section id="ventajas" className="scroll-mt-24 bg-[#FAF7F2] px-4 py-20 sm:px-8 lg:py-28">
+        <div className="mx-auto max-w-7xl">
+          <Reveal className="max-w-3xl">
+            <span className="eyebrow">Por qué Prestamo Nova</span>
+            <h2 className="mt-5 text-4xl leading-[1.08] text-[#040D1A] sm:text-5xl lg:text-6xl">
+              Todo lo que se espera de un préstamo,{' '}
+              <span className="text-[#00B494]">sin lo que se teme</span>
+            </h2>
+            <p className="mt-5 text-base leading-relaxed text-[#556B80] sm:text-lg">
+              Menos papeleo, más transparencia y una persona localizable cuando la
+              necesites.
+            </p>
+          </Reveal>
+
+          <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {ADVANTAGES.map(({ icon: Icon, title, description }) => (
+              <Reveal key={title}>
+                <div className="h-full rounded-3xl border border-[#0A1E35]/10 bg-white p-7 transition-all hover:-translate-y-1 hover:border-[#00B494]/40 hover:shadow-[0_24px_60px_-45px_rgba(4,13,26,0.45)]">
+                  <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#E8F8F4] text-[#007A66]">
+                    <Icon className="h-5 w-5" />
+                  </div>
+                  <h3 className="mt-5 font-sans text-lg font-extrabold text-[#040D1A]">
+                    {title}
+                  </h3>
+                  <p className="mt-2 text-sm leading-relaxed text-[#556B80]">
+                    {description}
+                  </p>
+                </div>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ======================= BANDA DE CIFRAS ======================= */}
+      <section
+        ref={stats.ref}
+        className="relative overflow-hidden bg-[#040D1A] px-4 py-20 text-white sm:px-8 lg:py-24"
+      >
+        <div
+          className="pointer-events-none absolute inset-0 opacity-40"
+          style={{
+            backgroundImage:
+              'radial-gradient(circle at 15% 20%, rgba(0,180,148,0.25), transparent 45%), radial-gradient(circle at 85% 80%, rgba(51,196,168,0.18), transparent 45%)',
+          }}
+        />
+        <div className="relative mx-auto grid max-w-6xl grid-cols-2 gap-10 lg:grid-cols-4">
+          {STATS.map((stat) => (
+            <StatCounter key={stat.label} {...stat} active={stats.visible} />
+          ))}
+        </div>
+      </section>
+
+      {/* ======================== CÓMO FUNCIONA ======================== */}
+      <section id="como-funciona" className="scroll-mt-24 bg-white px-4 py-20 sm:px-8 lg:py-28">
+        <div className="mx-auto max-w-7xl">
+          <Reveal className="flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
+            <div className="max-w-2xl">
+              <span className="eyebrow">Cómo funciona</span>
+              <h2 className="mt-5 text-4xl leading-[1.08] text-[#040D1A] sm:text-5xl lg:text-6xl">
+                Cuatro pasos, claros y sin compromiso
+              </h2>
+              <p className="mt-4 text-base leading-relaxed text-[#556B80]">
+                Sin desplazamientos, sin envíos postales. Empiezas en el móvil y
+                terminas con una firma electrónica.
+              </p>
+            </div>
+            <Link
+              to="/ventajas"
+              className="inline-flex items-center gap-2 font-sans text-sm font-extrabold text-[#007A66] hover:text-[#040D1A] transition-colors"
+            >
+              Ver todas las ventajas <ArrowRight className="h-4 w-4" />
+            </Link>
+          </Reveal>
+
+          <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            {STEPS.map((step, i) => (
+              <Reveal key={step.number}>
+                <div className="relative h-full rounded-3xl border border-[#0A1E35]/10 bg-[#FAF7F2] p-7">
+                  <span className="font-display text-5xl text-[#00B494]/45">
+                    {step.number}
+                  </span>
+                  <h3 className="mt-5 font-sans text-lg font-extrabold text-[#040D1A]">
+                    {step.title}
+                  </h3>
+                  <p className="mt-2 text-sm leading-relaxed text-[#556B80]">
+                    {step.description}
+                  </p>
+                  {i < STEPS.length - 1 && (
+                    <ArrowRight className="absolute -right-3 top-1/2 hidden h-5 w-5 -translate-y-1/2 text-[#00B494] lg:block" />
+                  )}
+                </div>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ======================== TRANSPARENCIA ======================== */}
+      <section className="bg-[#FAF7F2] px-4 py-20 sm:px-8 lg:py-28">
+        <div className="mx-auto grid max-w-7xl gap-10 lg:grid-cols-2 lg:items-center">
+          <Reveal>
+            <span className="eyebrow">Transparencia</span>
+            <h2 className="mt-5 text-4xl leading-[1.08] text-[#040D1A] sm:text-5xl">
+              Cada euro justificado, antes de firmar
+            </h2>
+            <p className="mt-5 text-base leading-relaxed text-[#556B80] sm:text-lg">
+              Nuestro simulador desglosa el capital, los intereses y el coste total
+              (MTIC). Sin comisión de apertura, sin seguros vinculados y sin
+              penalización por amortización anticipada.
+            </p>
+            <div className="mt-7 flex flex-wrap gap-3">
+              <a
+                href="#simulador"
+                className="btn-pill btn-pill-navy px-6 py-3.5 text-sm"
+              >
+                Probar el simulador <ArrowRight className="h-4 w-4" />
+              </a>
+              <Link
+                to="/simulador"
+                className="btn-pill border border-[#0A1E35]/15 bg-white px-6 py-3.5 text-sm text-[#040D1A] hover:bg-[#E8F8F4]"
+              >
+                Ver tabla de amortización
+              </Link>
+            </div>
+          </Reveal>
+
+          <Reveal>
+            <div className="rounded-[28px] border border-[#0A1E35]/10 bg-white p-7 shadow-[0_24px_70px_-48px_rgba(4,13,26,0.4)] sm:p-9">
+              <div className="flex items-center justify-between border-b border-[#0A1E35]/10 pb-5">
+                <div>
+                  <p className="font-sans text-[11px] font-extrabold uppercase tracking-[0.16em] text-[#70889D]">
+                    Ejemplo representativo
+                  </p>
+                  <p className="mt-1 font-display text-2xl text-[#040D1A]">
+                    10.000 € a 48 meses
+                  </p>
+                </div>
+                <span className="rounded-full bg-[#E8F8F4] px-3 py-1.5 font-sans text-xs font-extrabold text-[#007A66]">
+                  TIN 5,10% · TAE 5,22%
+                </span>
+              </div>
+              <dl className="mt-5 space-y-3 text-sm">
+                {[
+                  ['Importe solicitado', '10.000,00 €'],
+                  ['Cuota mensual fija', '230,74 €'],
+                  ['Intereses totales', '1.075,52 €'],
+                  ['Comisión de apertura', '0,00 €'],
+                  ['Importe total adeudado', '11.075,52 €'],
+                ].map(([label, value], i) => (
+                  <div
+                    key={label}
+                    className={`flex items-center justify-between gap-3 ${
+                      i === 4
+                        ? 'border-t border-[#0A1E35]/10 pt-3 font-extrabold text-[#040D1A]'
+                        : 'text-[#556B80]'
+                    }`}
+                  >
+                    <dt>{label}</dt>
+                    <dd className="tabular-nums font-bold text-[#040D1A]">{value}</dd>
+                  </div>
+                ))}
+              </dl>
+              <p className="mt-5 flex items-start gap-2 rounded-xl bg-[#FAF7F2] p-3.5 text-xs leading-relaxed text-[#556B80]">
+                <Lock className="mt-0.5 h-4 w-4 shrink-0 text-[#007A66]" />
+                Información precontractual normalizada europea (INE) facilitada antes
+                de la firma. Concesión sujeta al estudio de solvencia.
+              </p>
+            </div>
+          </Reveal>
+        </div>
+      </section>
+
+      {/* ======================== OPINIONES ======================== */}
+      <section id="opiniones" className="scroll-mt-24 bg-white px-4 py-20 sm:px-8 lg:py-28">
+        <div className="mx-auto max-w-7xl">
+          <Reveal className="flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
+            <div className="max-w-2xl">
+              <span className="eyebrow">Opiniones de clientes</span>
+              <h2 className="mt-5 text-4xl leading-[1.08] text-[#040D1A] sm:text-5xl lg:text-6xl">
+                Proyectos concretos, decisiones serenas
               </h2>
             </div>
             <Link
               to="/opiniones"
-              className="inline-flex items-center gap-1.5 text-sm font-bold text-blue-700 hover:underline"
+              className="inline-flex items-center gap-2 rounded-full border border-[#0A1E35]/12 bg-[#FAF7F2] px-5 py-3 font-sans text-sm font-extrabold text-[#040D1A] transition-colors hover:bg-[#E8F8F4]"
             >
-              <span>Ver todas las opiniones</span>
-              <ArrowRight className="h-4 w-4" />
+              <Star className="h-4 w-4 fill-[#F3B72B] text-[#F3B72B]" />
+              4,8/5 · Ver todas las opiniones <ArrowRight className="h-4 w-4" />
             </Link>
-          </div>
+          </Reveal>
 
-          <div className="mt-8 grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div className="mt-11 grid gap-5 md:grid-cols-3">
             {NOVA_TESTIMONIALS.map((item) => (
-              <div
-                key={item.id}
-                className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs flex flex-col justify-between"
-              >
-                <p className="text-sm leading-relaxed text-slate-700 italic">
-                  "{item.quote}"
-                </p>
-                <div className="mt-5 flex items-center gap-3 border-t border-slate-100 pt-4">
-                  <div className="flex h-10 w-10 items-center justify-center rounded-full bg-blue-700 font-display text-sm font-bold text-white">
-                    {item.initials}
-                  </div>
+              <Reveal key={item.id}>
+                <article className="flex h-full flex-col justify-between rounded-3xl border border-[#0A1E35]/10 bg-[#FAF7F2] p-7">
                   <div>
-                    <div className="font-display text-sm font-bold text-[#0A2540]">
-                      {item.name}
+                    <div className="flex gap-0.5 text-[#F3B72B]">
+                      {Array.from({ length: item.rating }).map((_, i) => (
+                        <Star key={i} className="h-4 w-4 fill-current" />
+                      ))}
                     </div>
-                    <div className="text-xs text-slate-500">{item.city}</div>
+                    <p className="mt-5 font-display text-xl leading-snug text-[#040D1A]">
+                      « {item.quote} »
+                    </p>
                   </div>
-                </div>
-              </div>
+                  <div className="mt-6 flex items-center gap-3 border-t border-[#0A1E35]/10 pt-5">
+                    <div className="flex h-10 w-10 items-center justify-center rounded-full bg-[#040D1A] font-sans text-xs font-extrabold text-[#33C4A8]">
+                      {item.initials}
+                    </div>
+                    <div>
+                      <p className="font-sans text-sm font-extrabold text-[#040D1A]">
+                        {item.name}
+                      </p>
+                      <p className="text-xs text-[#70889D]">{item.city}</p>
+                    </div>
+                  </div>
+                </article>
+              </Reveal>
             ))}
           </div>
         </div>
       </section>
 
-      {/* Top FAQ preview */}
-      <section className="bg-white py-16">
-        <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
-          <div className="text-center">
-            <span className="text-xs font-bold uppercase tracking-wider text-blue-700">
-              Dudas Frecuentes
-            </span>
-            <h2 className="mt-2 font-display text-2xl sm:text-3xl font-extrabold text-[#0A2540]">
-              Preguntas comunes sobre nuestros préstamos
+      {/* ===================== PREGUNTAS FRECUENTES ===================== */}
+      <section id="faq" className="scroll-mt-24 bg-[#FAF7F2] px-4 py-20 sm:px-8 lg:py-28">
+        <div className="mx-auto max-w-4xl">
+          <Reveal className="text-center">
+            <span className="eyebrow">Preguntas frecuentes</span>
+            <h2 className="mt-5 text-4xl leading-[1.08] text-[#040D1A] sm:text-5xl">
+              Respondemos a tus dudas
             </h2>
-          </div>
+            <p className="mt-4 text-base text-[#556B80]">
+              Las preguntas más habituales, respondidas de forma clara y directa.
+            </p>
+          </Reveal>
 
-          <div className="mt-8 space-y-3">
-            {NOVA_FAQS.slice(0, 3).map((faq) => (
-              <div
-                key={faq.id}
-                className="rounded-2xl border border-slate-200 bg-slate-50/50 p-5"
-              >
-                <h3 className="font-display text-base font-bold text-[#0A2540]">
-                  {faq.question}
-                </h3>
-                <p className="mt-2 text-sm text-slate-600 leading-relaxed">
-                  {faq.answer}
-                </p>
-              </div>
-            ))}
+          <div className="mt-10 space-y-3">
+            {NOVA_FAQS.slice(0, 6).map((faq) => {
+              const isOpen = openFaq === faq.id;
+              return (
+                <div
+                  key={faq.id}
+                  className={`overflow-hidden rounded-2xl border bg-white transition-colors ${
+                    isOpen ? 'border-[#00B494]/50' : 'border-[#0A1E35]/10'
+                  }`}
+                >
+                  <button
+                    type="button"
+                    onClick={() => setOpenFaq(isOpen ? null : faq.id)}
+                    aria-expanded={isOpen}
+                    className="flex w-full items-center justify-between gap-4 px-6 py-5 text-left cursor-pointer"
+                  >
+                    <span className="font-sans text-sm font-extrabold text-[#040D1A] sm:text-base">
+                      {faq.question}
+                    </span>
+                    <ChevronDown
+                      className={`h-5 w-5 shrink-0 text-[#007A66] transition-transform duration-200 ${
+                        isOpen ? 'rotate-180' : ''
+                      }`}
+                    />
+                  </button>
+                  {isOpen && (
+                    <div className="animate-fade-in border-t border-[#0A1E35]/8 px-6 py-4 text-sm leading-relaxed text-[#556B80]">
+                      {faq.answer}
+                    </div>
+                  )}
+                </div>
+              );
+            })}
           </div>
 
           <div className="mt-8 text-center">
             <Link
               to="/faq"
-              className="inline-flex items-center gap-2 rounded-xl border border-slate-300 bg-white px-5 py-2.5 text-xs font-bold text-slate-800 hover:bg-slate-50 transition-colors"
+              className="inline-flex items-center gap-2 font-sans text-sm font-extrabold text-[#007A66] hover:text-[#040D1A] transition-colors"
             >
-              <span>Ver todas las preguntas frecuentes</span>
-              <ArrowRight className="h-4 w-4" />
+              Ver todas las preguntas <ArrowRight className="h-4 w-4" />
             </Link>
           </div>
         </div>
       </section>
 
-      {/* Final WhatsApp Action Banner */}
-      <section className="bg-gradient-to-r from-[#0B1F3A] via-[#12315E] to-blue-800 py-16 text-white text-center px-4">
-        <div className="mx-auto max-w-3xl space-y-4">
-          <h2 className="font-display text-2xl sm:text-4xl font-extrabold">
-            ¿Listo para poner en marcha tu proyecto?
-          </h2>
-          <p className="text-slate-200 text-sm sm:text-base max-w-xl mx-auto">
-            Completa tu solicitud en 5 minutos o contacta directamente con nuestro asesor
-            a través de WhatsApp para recibir respuesta inmediata.
-          </p>
-          <div className="pt-4 flex flex-col sm:flex-row justify-center gap-3">
-            <button
-              type="button"
-              onClick={onOpenApply}
-              className="inline-flex items-center justify-center gap-2 rounded-xl bg-emerald-500 px-7 py-3.5 text-sm font-bold text-[#07192B] shadow-md hover:bg-emerald-400 transition-all cursor-pointer"
-            >
-              <span>Solicitar Préstamo Ahora</span>
-              <ArrowRight className="h-4 w-4" />
-            </button>
-            <a
-              href={CONTACT.whatsappUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#25D366] px-7 py-3.5 text-sm font-extrabold text-[#07192B] shadow-md hover:bg-[#20bd5a] transition-all"
-            >
-              <CheckCircle2 className="h-4 w-4" />
-              <span>Chatear en WhatsApp</span>
-            </a>
+      {/* ========================= CTA FINAL ========================= */}
+      <section className="bg-white px-4 py-16 sm:px-8 sm:py-20">
+        <div className="relative mx-auto max-w-6xl overflow-hidden rounded-[36px] bg-[#040D1A] px-6 py-14 text-center text-white sm:px-12 sm:py-16">
+          <div
+            className="pointer-events-none absolute inset-0 opacity-45"
+            style={{
+              backgroundImage:
+                'radial-gradient(circle at 20% 10%, rgba(0,180,148,0.4), transparent 50%), radial-gradient(circle at 85% 90%, rgba(51,196,168,0.25), transparent 45%)',
+            }}
+          />
+          <div className="relative mx-auto max-w-2xl">
+            <span className="eyebrow eyebrow-dark">Solicitud online</span>
+            <h2 className="mt-5 text-4xl leading-[1.08] sm:text-5xl">
+              ¿Listo para financiar tu proyecto?
+            </h2>
+            <p className="mt-5 font-sans text-base leading-relaxed text-[#CDDCE9]">
+              Completa la solicitud en unos minutos. Respuesta de principio en 1 día
+              hábil; el DNI se pide después, solo si decides continuar.
+            </p>
+            <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
+              <button
+                type="button"
+                onClick={onOpenApply}
+                className="btn-pill btn-pill-primary px-8 py-4 text-base cursor-pointer"
+              >
+                Solicitar mi préstamo <ArrowRight className="h-5 w-5" />
+              </button>
+              <a
+                href={CONTACT.whatsappUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-pill btn-pill-glass px-8 py-4 text-base"
+              >
+                <WhatsAppIcon className="h-5 w-5 text-[#33C4A8]" />
+                Escribir por WhatsApp
+              </a>
+            </div>
+            <p className="mt-6 inline-flex flex-wrap items-center justify-center gap-x-4 gap-y-1 font-sans text-xs text-[#A3BFD6]">
+              <span className="inline-flex items-center gap-1">
+                <CheckCircle2 className="h-3.5 w-3.5 text-[#33C4A8]" /> Sin comisiones
+              </span>
+              <span className="inline-flex items-center gap-1">
+                <CheckCircle2 className="h-3.5 w-3.5 text-[#33C4A8]" /> Sin compromiso
+              </span>
+              <span className="inline-flex items-center gap-1">
+                <CheckCircle2 className="h-3.5 w-3.5 text-[#33C4A8]" /> 100% online
+              </span>
+            </p>
           </div>
         </div>
       </section>
     </div>
   );
-};
-
-// ============================================================================
-// COMPOSANT PRINCIPAL RESPONSIVE
-// ============================================================================
-export const HomePage: React.FC<HomePageProps> = ({ onOpenApply }) => {
-  // Détection mobile : < 768px (tablet portrait et mobile)
-  const isMobile = useMediaQuery({ maxWidth: 767 });
-
-  // Affichage conditionnel selon la taille d'écran
-  if (isMobile) {
-    return <MobileHomeRedesign onOpenApply={onOpenApply} />;
-  }
-
-  return <DesktopHomePage onOpenApply={onOpenApply} />;
 };
 
 export default HomePage;

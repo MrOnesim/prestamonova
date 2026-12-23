@@ -91,7 +91,7 @@ export const ServicesAndProcess: React.FC<ServicesAndProcessProps> = ({
             <span className="inline-block rounded-full bg-emerald-50 px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-emerald-700 ring-1 ring-emerald-200">
               Nuestros Servicios
             </span>
-            <h2 className="mt-3 font-display text-3xl font-extrabold text-[#0B1F3A] sm:text-4xl">
+            <h2 className="mt-3 font-display text-3xl font-extrabold text-[#040D1A] sm:text-4xl">
               {isBusiness
                 ? 'Financiación para cada necesidad de tu negocio'
                 : 'Soluciones de financiación adaptadas a cada etapa'}
@@ -113,7 +113,7 @@ export const ServicesAndProcess: React.FC<ServicesAndProcessProps> = ({
                 >
                   <div>
                     <div className="flex items-start justify-between gap-3">
-                      <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-[#0B1F3A] text-emerald-400">
+                      <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-[#040D1A] text-emerald-400">
                         <Icon className="h-6 w-6" />
                       </div>
                       <div className="text-right">
@@ -131,7 +131,7 @@ export const ServicesAndProcess: React.FC<ServicesAndProcessProps> = ({
                       </div>
                     </div>
 
-                    <h3 className="mt-5 font-display text-xl font-bold text-[#0B1F3A]">
+                    <h3 className="mt-5 font-display text-xl font-bold text-[#040D1A]">
                       {service.label}
                     </h3>
                     <p className="mt-1 text-xs font-semibold tabular-nums text-blue-700">
@@ -179,7 +179,7 @@ export const ServicesAndProcess: React.FC<ServicesAndProcessProps> = ({
           </div>
 
           {/* Línea Empresa: plafond 1.500.000 € et privilèges distincts */}
-          <div className="mt-12 overflow-hidden rounded-3xl border border-slate-800 bg-[#0B1F3A] text-white shadow-xl">
+          <div className="mt-12 overflow-hidden rounded-3xl border border-slate-800 bg-[#040D1A] text-white shadow-xl">
             <div className="grid lg:grid-cols-12">
               <div className="p-7 sm:p-10 lg:col-span-7">
                 <span className="inline-flex items-center gap-2 rounded-full border border-emerald-400/30 bg-emerald-400/10 px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-emerald-300">
@@ -231,7 +231,7 @@ export const ServicesAndProcess: React.FC<ServicesAndProcessProps> = ({
                   className="absolute inset-0 h-full w-full object-cover"
                   loading="lazy"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#0B1F3A] via-[#0B1F3A]/25 to-transparent lg:bg-gradient-to-r lg:from-[#0B1F3A] lg:via-[#0B1F3A]/10 lg:to-transparent" />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#040D1A] via-[#040D1A]/25 to-transparent lg:bg-gradient-to-r lg:from-[#040D1A] lg:via-[#040D1A]/10 lg:to-transparent" />
                 <div className="absolute bottom-5 left-5 right-5 rounded-2xl border border-white/20 bg-white/10 p-4 backdrop-blur-md">
                   <span className="text-[11px] font-bold uppercase tracking-wider text-emerald-300">
                     Importe máximo para empresas
@@ -255,7 +255,7 @@ export const ServicesAndProcess: React.FC<ServicesAndProcessProps> = ({
                 <span className="inline-block rounded-full bg-blue-50 px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-blue-700">
                   {isBusiness ? 'Proceso para empresas' : 'Cómo funciona'}
                 </span>
-                <h2 className="mt-3 font-display text-3xl font-extrabold text-[#0B1F3A] sm:text-4xl">
+                <h2 className="mt-3 font-display text-3xl font-extrabold text-[#040D1A] sm:text-4xl">
                   {isBusiness
                     ? 'Financia tu proyecto empresarial en 3 pasos'
                     : 'Consigue tu préstamo en 3 sencillos pasos'}
@@ -282,7 +282,7 @@ export const ServicesAndProcess: React.FC<ServicesAndProcessProps> = ({
                         <span className="text-xs font-bold uppercase tracking-wider text-blue-700">
                           Paso {item.step}
                         </span>
-                        <h3 className="mt-0.5 font-display text-lg font-bold text-[#0B1F3A]">
+                        <h3 className="mt-0.5 font-display text-lg font-bold text-[#040D1A]">
                           {item.title}
                         </h3>
                         <p className="mt-1 text-sm leading-relaxed text-slate-600">
@@ -308,7 +308,7 @@ export const ServicesAndProcess: React.FC<ServicesAndProcessProps> = ({
                     className="h-full w-full object-cover opacity-90"
                     loading="lazy"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#0B1F3A] via-[#0B1F3A]/30 to-transparent" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#040D1A] via-[#040D1A]/30 to-transparent" />
                   <div className="absolute bottom-4 left-5 right-5 text-white">
                     <span className="inline-block rounded-md bg-emerald-500 px-2.5 py-0.5 text-[11px] font-bold text-[#07192B]">
                       {isBusiness ? 'Documentación para empresas' : 'Documentación Mínima'}

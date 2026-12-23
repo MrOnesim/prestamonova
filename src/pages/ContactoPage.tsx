@@ -50,7 +50,7 @@ export const ContactoPage: React.FC = () => {
   return (
     <div className="space-y-0">
       {/* Header */}
-      <section className="bg-gradient-to-br from-[#0B1F3A] via-[#0F294E] to-[#13386B] text-white py-14 sm:py-20">
+      <section className="bg-gradient-to-br from-[#040D1A] via-[#0A1E35] to-[#0E2A45] text-white py-14 sm:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <nav className="flex items-center gap-2 text-xs text-sky-200/80 mb-4">
             <Link to="/" className="hover:text-white transition-colors">

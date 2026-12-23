@@ -72,7 +72,7 @@ export const TestimonialsFaqContact: React.FC<TestimonialsFaqContactProps> = ({
               <Star className="h-3.5 w-3.5 fill-amber-400 text-amber-400" />
               <span>Opiniones de clientes</span>
             </div>
-            <h2 className="mt-3 font-display text-3xl font-extrabold text-[#0B1F3A] sm:text-4xl">
+            <h2 className="mt-3 font-display text-3xl font-extrabold text-[#040D1A] sm:text-4xl">
               Miles de clientes satisfechos confían en nosotros
             </h2>
             <p className="mt-3 text-base text-slate-600">
@@ -107,7 +107,7 @@ export const TestimonialsFaqContact: React.FC<TestimonialsFaqContactProps> = ({
                       {item.initials}
                     </div>
                     <div>
-                      <div className="font-display text-sm font-bold text-[#0B1F3A]">
+                      <div className="font-display text-sm font-bold text-[#040D1A]">
                         {item.name}
                       </div>
                       <div className="text-xs text-slate-500">{item.city}</div>
@@ -127,7 +127,7 @@ export const TestimonialsFaqContact: React.FC<TestimonialsFaqContactProps> = ({
             <span className="inline-block rounded-full bg-blue-50 px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-blue-700">
               Preguntas Frecuentes
             </span>
-            <h2 className="mt-3 font-display text-3xl font-extrabold text-[#0B1F3A] sm:text-4xl">
+            <h2 className="mt-3 font-display text-3xl font-extrabold text-[#040D1A] sm:text-4xl">
               Resolvemos tus dudas más comunes
             </h2>
             <p className="mt-3 text-base text-slate-600">
@@ -153,7 +153,7 @@ export const TestimonialsFaqContact: React.FC<TestimonialsFaqContactProps> = ({
                     className="flex w-full items-center justify-between gap-4 px-6 py-5 text-left cursor-pointer"
                     aria-expanded={isOpen}
                   >
-                    <span className="font-display text-base sm:text-lg font-bold text-[#0B1F3A]">
+                    <span className="font-display text-base sm:text-lg font-bold text-[#040D1A]">
                       {faq.question}
                     </span>
                     <ChevronDown
@@ -176,7 +176,7 @@ export const TestimonialsFaqContact: React.FC<TestimonialsFaqContactProps> = ({
 
       {/* Final Conversion CTA Banner (Verbatim from prestamonova.com) */}
       <section className="px-4 py-6 sm:px-6 lg:px-8 bg-white">
-        <div className="mx-auto max-w-7xl overflow-hidden rounded-3xl bg-gradient-to-r from-[#0B1F3A] via-[#12315E] to-blue-800 px-6 py-12 text-center text-white shadow-xl sm:px-12 sm:py-16">
+        <div className="mx-auto max-w-7xl overflow-hidden rounded-3xl bg-gradient-to-r from-[#040D1A] via-[#0A1E35] to-blue-800 px-6 py-12 text-center text-white shadow-xl sm:px-12 sm:py-16">
           <h2 className="font-display text-2xl font-extrabold sm:text-4xl">
             ¿Listo para impulsar tu próximo proyecto?
           </h2>
@@ -209,7 +209,7 @@ export const TestimonialsFaqContact: React.FC<TestimonialsFaqContactProps> = ({
                 <span className="inline-block rounded-full bg-blue-50 px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-blue-700">
                   Atención al Cliente
                 </span>
-                <h2 className="mt-3 font-display text-3xl font-extrabold text-[#0B1F3A]">
+                <h2 className="mt-3 font-display text-3xl font-extrabold text-[#040D1A]">
                   ¿Tienes alguna consulta? Estamos aquí para ayudarte
                 </h2>
                 <p className="mt-3 text-sm sm:text-base leading-relaxed text-slate-600">
@@ -229,7 +229,7 @@ export const TestimonialsFaqContact: React.FC<TestimonialsFaqContactProps> = ({
                     </div>
                     <a
                       href={CONTACT.phoneHref}
-                      className="font-display text-lg font-bold text-[#0B1F3A] hover:text-blue-700"
+                      className="font-display text-lg font-bold text-[#040D1A] hover:text-blue-700"
                     >
                       {CONTACT.phone}
                     </a>
@@ -246,7 +246,7 @@ export const TestimonialsFaqContact: React.FC<TestimonialsFaqContactProps> = ({
                     </div>
                     <a
                       href={`mailto:${CONTACT.email}`}
-                      className="font-display text-base font-bold text-[#0B1F3A] hover:text-blue-700"
+                      className="font-display text-base font-bold text-[#040D1A] hover:text-blue-700"
                     >
                       {CONTACT.email}
                     </a>
@@ -264,7 +264,7 @@ export const TestimonialsFaqContact: React.FC<TestimonialsFaqContactProps> = ({
                     <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-[#25D366]/20 text-[#25D366]">
                       <WhatsappIcon className="h-8 w-8 text-[#25D366]" />
                     </div>
-                    <h3 className="font-display text-2xl font-bold text-[#0B1F3A]">
+                    <h3 className="font-display text-2xl font-bold text-[#040D1A]">
                       ¡Tu consulta se ha enviado a WhatsApp!
                     </h3>
                     <p className="mx-auto max-w-md text-sm text-slate-600">
@@ -298,7 +298,7 @@ export const TestimonialsFaqContact: React.FC<TestimonialsFaqContactProps> = ({
                   </div>
                 ) : (
                   <form onSubmit={handleContactSubmit} className="space-y-4">
-                    <h3 className="font-display text-xl font-bold text-[#0B1F3A]">
+                    <h3 className="font-display text-xl font-bold text-[#040D1A]">
                       Envíanos un mensaje directo
                     </h3>
                     <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
@@ -398,7 +398,7 @@ export const TestimonialsFaqContact: React.FC<TestimonialsFaqContactProps> = ({
       </section>
 
       {/* Footer */}
-      <footer className="bg-[#08172C] text-slate-300">
+      <footer className="bg-[#040D1A] text-slate-300">
         <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-12 pb-10 border-b border-white/10">
             <div className="lg:col-span-4 space-y-4">

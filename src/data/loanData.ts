@@ -168,7 +168,7 @@ const EMPRESA_PRIVILEGES: Privilege[] = [
     title: 'Hasta 1.500.000 € de financiación',
     icon: 'landmark',
     description:
-      'Liquidez para circulante, inversión, local o expansión, con importes desde 25.000 € y plazos de hasta 120 meses.',
+      'Liquidez para circulante, inversión, local o expansión, con importes desde 25.000 € y plazos de hasta 240 meses.',
   },
   {
     id: 'emp-tin',
@@ -224,7 +224,7 @@ export const LOAN_PURPOSES: LoanPurposeOption[] = [
     defaultMonths: 60,
     badge: 'TIN bonificado',
     description:
-      'Renueva tu cocina, baño o vivienda, instala placas solares o mejora el aislamiento con plazos cómodos de hasta 84 meses.',
+      'Renueva tu cocina, baño o vivienda, instala placas solares o mejora el aislamiento con plazos cómodos de hasta 120 meses.',
     perks: ['TIN bonificado desde 5,45%', 'Sin hipoteca ni aval', 'Desembolso en 24-48h'],
   },
   {
@@ -319,7 +319,7 @@ export const LOAN_PURPOSES: LoanPurposeOption[] = [
     defaultMonths: 48,
     description:
       'Renueva maquinaria, flota o tecnología para ganar productividad sin comprometer la tesorería de tu negocio.',
-    perks: ['Financia hasta el 100% de la inversión', 'Plazos de hasta 120 meses', 'Tipo fijo desde el primer día'],
+    perks: ['Financia hasta el 100% de la inversión', 'Plazos de hasta 240 meses', 'Tipo fijo desde el primer día'],
   },
   {
     id: 'local',
@@ -359,7 +359,7 @@ export const LOAN_PURPOSES: LoanPurposeOption[] = [
     defaultMonths: 36,
     description:
       'Financia nuevas incorporaciones, formación y costes de estructura mientras tu equipo crece y se consolida.',
-    perks: ['Hasta 1.500.000 €', 'Plazos a medida hasta 120 meses', 'Carencia inicial opcional'],
+    perks: ['Hasta 1.500.000 €', 'Plazos a medida hasta 240 meses', 'Carencia inicial opcional'],
   },
   {
     id: 'expansion',
@@ -393,10 +393,10 @@ export const SEGMENT_CONFIG: Record<LoanSegment, SegmentConfig> = {
     amountPresets: [1000, 5000, 10000, 20000, 50000],
     amountTicks: [1000, 25000, 50000],
     minMonths: 12,
-    maxMonths: 84,
+    maxMonths: 120,
     monthStep: 6,
-    monthPresets: [12, 24, 36, 48, 84],
-    monthTicks: [12, 48, 84],
+    monthPresets: [12, 24, 48, 84, 120],
+    monthTicks: [12, 60, 120],
     tinMin: 5.1,
     tinMax: 13.9,
     taeMax: 14.95,
@@ -424,10 +424,10 @@ export const SEGMENT_CONFIG: Record<LoanSegment, SegmentConfig> = {
       { id: 'max-loan', target: 50000, prefix: '', suffix: ' €', formatThousands: true, label: 'Préstamo Máximo' },
       { id: 'response-hours', target: 24, prefix: '', suffix: 'h', formatThousands: false, label: 'Horas de Respuesta' },
       { id: 'min-loan', target: 1000, prefix: '', suffix: ' €', formatThousands: true, label: 'Importe Mínimo' },
-      { id: 'max-months', target: 84, prefix: '', suffix: '', formatThousands: false, label: 'Meses de Plazo Máximo' },
+      { id: 'max-months', target: 120, prefix: '', suffix: '', formatThousands: false, label: 'Meses de Plazo Máximo' },
     ],
     amountRangeNote: 'Entre 1.000 € y 50.000 €',
-    durationNote: 'Plazo de 12 a 84 meses',
+    durationNote: 'Plazo de 12 a 120 meses',
     applyLabel: 'Solicitar mi préstamo',
   },
   empresa: {
@@ -441,10 +441,10 @@ export const SEGMENT_CONFIG: Record<LoanSegment, SegmentConfig> = {
     amountPresets: [50000, 150000, 300000, 750000, 1500000],
     amountTicks: [25000, 750000, 1500000],
     minMonths: 12,
-    maxMonths: 120,
+    maxMonths: 240,
     monthStep: 6,
-    monthPresets: [12, 24, 48, 84, 120],
-    monthTicks: [12, 60, 120],
+    monthPresets: [12, 24, 48, 120, 240],
+    monthTicks: [12, 120, 240],
     tinMin: 3.65,
     tinMax: 9.5,
     taeMax: 11.2,
@@ -472,10 +472,10 @@ export const SEGMENT_CONFIG: Record<LoanSegment, SegmentConfig> = {
       { id: 'max-business-loan', target: 1500000, prefix: '', suffix: ' €', formatThousands: true, label: 'Financiación máxima para empresas' },
       { id: 'business-response', target: 24, prefix: '', suffix: 'h', formatThousands: false, label: 'Horas para respuesta de principio' },
       { id: 'min-business-loan', target: 25000, prefix: '', suffix: ' €', formatThousands: true, label: 'Importe mínimo para empresas' },
-      { id: 'max-business-months', target: 120, prefix: '', suffix: '', formatThousands: false, label: 'Meses de plazo máximo' },
+      { id: 'max-business-months', target: 240, prefix: '', suffix: '', formatThousands: false, label: 'Meses de plazo máximo' },
     ],
     amountRangeNote: 'Entre 25.000 € y 1.500.000 €',
-    durationNote: 'Plazo de 12 a 120 meses',
+    durationNote: 'Plazo de 12 a 240 meses',
     applyLabel: 'Solicitar financiación empresarial',
   },
 };
@@ -589,13 +589,13 @@ export const NOVA_FAQS = [
     id: 'faq-7',
     question: '¿Puedo financiar mi empresa o mi actividad como autónomo?',
     answer:
-      'Sí. La línea Empresa y Profesionales está pensada para autónomos, pymes y sociedades: importes desde 25.000 € hasta 1.500.000 €, plazos de 12 a 120 meses y un asesor especializado que estudia tu proyecto.',
+      'Sí. La línea Empresa y Profesionales está pensada para autónomos, pymes y sociedades: importes desde 25.000 € hasta 1.500.000 €, plazos de 12 a 240 meses y un asesor especializado que estudia tu proyecto.',
   },
   {
     id: 'faq-8',
     question: '¿Qué privilegios tiene un préstamo de empresa frente a uno personal?',
     answer:
-      'La financiación empresarial parte de un TIN preferente desde 3,65%, permite importes de hasta 1.500.000 € y plazos de hasta 120 meses, e incluye carencia inicial de hasta 6 meses, estudio con tu plan de negocio y un asesor dedicado. Los préstamos personales van de 1.000 € a 50.000 €, con respuesta en 24 horas y sin aval.',
+      'La financiación empresarial parte de un TIN preferente desde 3,65%, permite importes de hasta 1.500.000 € y plazos de hasta 240 meses, e incluye carencia inicial de hasta 6 meses, estudio con tu plan de negocio y un asesor dedicado. Los préstamos personales van de 1.000 € a 50.000 €, hasta 120 meses, con respuesta en 24 horas y sin aval.',
   },
 ];
 

@@ -14,6 +14,7 @@ import { ContactoPage } from './pages/ContactoPage';
 import { LegalPage } from './pages/LegalPage';
 import { AdminPage } from './pages/AdminPage';
 import { LoanApplicationModal } from './components/LoanApplicationModal';
+import { FloatingWhatsApp } from './components/FloatingWhatsApp';
 import {
   AmortizationModal,
   ApplicationTrackerModal,
@@ -124,6 +125,21 @@ function AppShell() {
     setApplyOpen(true);
   };
 
+  const openApplyWith = (params: {
+    segment: LoanSegment;
+    profileId: LoanProfileId;
+    amount: number;
+    months: number;
+    purposeId: LoanPurposeId;
+  }) => {
+    setModalSegment(params.segment);
+    setModalProfileId(params.profileId);
+    setModalAmount(params.amount);
+    setModalMonths(params.months);
+    setModalPurposeId(params.purposeId);
+    setApplyOpen(true);
+  };
+
   /* ----------------------- Panel de administración ----------------------- */
   if (isAdminRoute) {
     return <AdminPage />;
@@ -138,7 +154,13 @@ function AppShell() {
         <Routes>
           <Route
             path="/"
-            element={<HomePage onOpenApply={() => setApplyOpen(true)} />}
+            element={
+              <HomePage
+                onOpenApply={() => setApplyOpen(true)}
+                onOpenApplyWith={openApplyWith}
+                onOpenAmortization={handleOpenAmortization}
+              />
+            }
           />
           <Route
             path="/prestamo-personal"
@@ -185,12 +207,20 @@ function AppShell() {
           {/* Fallback */}
           <Route
             path="*"
-            element={<HomePage onOpenApply={() => setApplyOpen(true)} />}
+            element={
+              <HomePage
+                onOpenApply={() => setApplyOpen(true)}
+                onOpenApplyWith={openApplyWith}
+                onOpenAmortization={handleOpenAmortization}
+              />
+            }
           />
         </Routes>
       </main>
 
       <Footer />
+
+      <FloatingWhatsApp />
 
       {/* Multi-step loan application modal (sends to WhatsApp + admin store) */}
       <LoanApplicationModal

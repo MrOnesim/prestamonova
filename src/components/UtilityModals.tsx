@@ -82,7 +82,7 @@ export const AmortizationModal: React.FC<AmortizationModalProps> = ({
       aria-modal="true"
     >
       <div className="flex max-h-[88vh] w-full max-w-4xl flex-col overflow-hidden rounded-2xl bg-white shadow-2xl animate-fade-in">
-        <div className="flex items-center justify-between bg-[#0B1F3A] px-5 py-4 text-white sm:px-7">
+        <div className="flex items-center justify-between bg-[#040D1A] px-5 py-4 text-white sm:px-7">
           <div>
             <span className="text-xs font-semibold text-emerald-400">
               Sistema de amortización francés · Cuota constante
@@ -105,7 +105,7 @@ export const AmortizationModal: React.FC<AmortizationModalProps> = ({
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 text-xs">
             <div>
               <span className="text-slate-500 block">Importe solicitado</span>
-              <strong className="font-display tabular-nums text-base text-[#0B1F3A]">
+              <strong className="font-display tabular-nums text-base text-[#040D1A]">
                 {formatCurrencyES(amount, 0)}
               </strong>
             </div>
@@ -117,13 +117,13 @@ export const AmortizationModal: React.FC<AmortizationModalProps> = ({
             </div>
             <div>
               <span className="text-slate-500 block">TIN / TAE</span>
-              <strong className="font-display tabular-nums text-base text-[#0B1F3A]">
+              <strong className="font-display tabular-nums text-base text-[#040D1A]">
                 {formatPercentES(summary.tin)} / {formatPercentES(summary.tae)}
               </strong>
             </div>
             <div>
               <span className="text-slate-500 block">Total intereses</span>
-              <strong className="font-display tabular-nums text-base text-[#0B1F3A]">
+              <strong className="font-display tabular-nums text-base text-[#040D1A]">
                 {formatCurrencyES(summary.totalInterest)}
               </strong>
             </div>
@@ -275,7 +275,7 @@ export const ApplicationTrackerModal: React.FC<ApplicationTrackerModalProps> = (
       aria-modal="true"
     >
       <div className="w-full max-w-xl overflow-hidden rounded-2xl bg-white shadow-2xl animate-fade-in">
-        <div className="flex items-center justify-between bg-[#0B1F3A] px-5 py-4 text-white sm:px-6">
+        <div className="flex items-center justify-between bg-[#040D1A] px-5 py-4 text-white sm:px-6">
           <div>
             <span className="text-xs font-semibold text-emerald-400">
               Área Cliente · Consulta en Tiempo Real
@@ -356,7 +356,7 @@ export const ApplicationTrackerModal: React.FC<ApplicationTrackerModalProps> = (
                   <span className="text-xs text-slate-500 block">
                     Expediente {selectedRecord.createdAt}
                   </span>
-                  <span className="font-display tabular-nums text-lg font-extrabold text-[#0B1F3A]">
+                  <span className="font-display tabular-nums text-lg font-extrabold text-[#040D1A]">
                     {selectedRecord.reference}
                   </span>
                 </div>
@@ -521,7 +521,7 @@ export const LegalModal: React.FC<LegalModalProps> = ({ docType, onClose }) => {
       aria-modal="true"
     >
       <div className="w-full max-w-2xl overflow-hidden rounded-2xl bg-white shadow-2xl animate-fade-in">
-        <div className="flex items-center justify-between bg-[#0B1F3A] px-5 py-4 text-white sm:px-6">
+        <div className="flex items-center justify-between bg-[#040D1A] px-5 py-4 text-white sm:px-6">
           <div className="flex items-center gap-2.5">
             <FileText className="h-5 w-5 text-emerald-400" />
             <div>
@@ -550,7 +550,7 @@ export const LegalModal: React.FC<LegalModalProps> = ({ docType, onClose }) => {
             <button
               type="button"
               onClick={onClose}
-              className="rounded-xl bg-[#0B1F3A] px-5 py-2 text-xs font-bold text-white hover:bg-slate-800 cursor-pointer"
+              className="rounded-xl bg-[#040D1A] px-5 py-2 text-xs font-bold text-white hover:bg-slate-800 cursor-pointer"
             >
               Entendido
             </button>

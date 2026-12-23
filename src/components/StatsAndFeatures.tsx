@@ -131,7 +131,7 @@ export const StatsAndFeatures: React.FC<StatsAndFeaturesProps> = ({
             <span className="inline-block rounded-full bg-blue-50 px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-blue-700">
               {isBusiness ? 'Línea Empresa y Profesionales' : '¿Por qué Prestamo Nova?'}
             </span>
-            <h2 className="mt-3 font-display text-3xl font-extrabold text-[#0B1F3A] sm:text-4xl">
+            <h2 className="mt-3 font-display text-3xl font-extrabold text-[#040D1A] sm:text-4xl">
               {isBusiness
                 ? 'Ventajas exclusivas para empresas y profesionales'
                 : 'Ofrecemos las mejores condiciones para tu préstamo personal'}
@@ -189,7 +189,7 @@ export const StatsAndFeatures: React.FC<StatsAndFeaturesProps> = ({
                   <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-blue-600/10 text-blue-700 transition-colors group-hover:bg-blue-700 group-hover:text-white">
                     <IconComponent className="h-6 w-6" />
                   </div>
-                  <h3 className="mt-5 font-display text-lg font-bold text-[#0B1F3A]">
+                  <h3 className="mt-5 font-display text-lg font-bold text-[#040D1A]">
                     {privilege.title}
                   </h3>
                   <p className="mt-2 text-sm leading-relaxed text-slate-600">
@@ -205,7 +205,7 @@ export const StatsAndFeatures: React.FC<StatsAndFeaturesProps> = ({
       {/* Animated stats band — amounts differ for business */}
       <section
         ref={statsRef}
-        className="relative overflow-hidden bg-[#0B1F3A] py-14 sm:py-16"
+        className="relative overflow-hidden bg-[#040D1A] py-14 sm:py-16"
       >
         <div
           className="pointer-events-none absolute inset-0 opacity-20"

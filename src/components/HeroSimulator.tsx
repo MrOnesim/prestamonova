@@ -136,7 +136,7 @@ export const HeroSimulator: React.FC<HeroSimulatorProps> = ({
       {/* ============================== HERO ============================== */}
       <section
         id="inicio"
-        className="relative overflow-hidden bg-gradient-to-br from-[#0B1F3A] via-[#0F294E] to-[#13386B] text-white"
+        className="relative overflow-hidden bg-gradient-to-br from-[#040D1A] via-[#0A1E35] to-[#0E2A45] text-white"
       >
         <div
           className="pointer-events-none absolute inset-0 opacity-20"
@@ -211,7 +211,7 @@ export const HeroSimulator: React.FC<HeroSimulatorProps> = ({
                     className="h-[430px] w-full object-cover sm:h-[500px]"
                     loading="eager"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#0B1F3A] via-[#0B1F3A]/15 to-transparent" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#040D1A] via-[#040D1A]/15 to-transparent" />
 
                   <div className="absolute inset-x-4 bottom-4 rounded-2xl border border-white/20 bg-white/10 p-4 text-white backdrop-blur-md">
                     <div className="flex items-end justify-between gap-4">
@@ -252,7 +252,7 @@ export const HeroSimulator: React.FC<HeroSimulatorProps> = ({
             <span className="inline-block rounded-full bg-blue-50 px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-blue-700">
               Simulador de préstamo
             </span>
-            <h2 className="mt-3 font-display text-3xl font-extrabold text-[#0B1F3A] sm:text-4xl">
+            <h2 className="mt-3 font-display text-3xl font-extrabold text-[#040D1A] sm:text-4xl">
               Calcula tu cuota al instante, sin compromiso
             </h2>
             <p className="mt-3 text-base text-slate-600">
@@ -311,7 +311,7 @@ export const HeroSimulator: React.FC<HeroSimulatorProps> = ({
           <div className="mt-6 grid gap-6 lg:grid-cols-[1.15fr_0.85fr]">
             {/* ----------------- Controls card ----------------- */}
             <div className="rounded-3xl border border-slate-200 bg-white p-6 shadow-[0_24px_70px_-40px_rgba(12,36,64,0.5)] sm:p-8">
-              <p className="text-sm font-bold text-[#0B1F3A]">
+              <p className="text-sm font-bold text-[#040D1A]">
                 ¿Cuál es tu objetivo?
               </p>
               <div className="mt-3.5 grid grid-cols-2 gap-2.5 sm:grid-cols-3">
@@ -345,7 +345,7 @@ export const HeroSimulator: React.FC<HeroSimulatorProps> = ({
                 <div className="flex flex-wrap items-end justify-between gap-2">
                   <label
                     htmlFor="loan-amount-range"
-                    className="text-sm font-bold text-[#0B1F3A]"
+                    className="text-sm font-bold text-[#040D1A]"
                   >
                     ¿Cuánto quieres solicitar?
                   </label>
@@ -363,7 +363,7 @@ export const HeroSimulator: React.FC<HeroSimulatorProps> = ({
                   onChange={(e) => onChangeAmount(Number(e.target.value))}
                   className="nova-slider mt-3 w-full"
                   style={{
-                    background: `linear-gradient(to right, #1d4ed8 0%, #1d4ed8 ${amountProgress}%, #e2e8f0 ${amountProgress}%, #e2e8f0 100%)`,
+                    background: `linear-gradient(to right, #00B494 0%, #00B494 ${amountProgress}%, #E4E9EE ${amountProgress}%, #E4E9EE 100%)`,
                   }}
                 />
                 <div className="mt-2 flex justify-between text-[11px] font-medium tabular-nums text-slate-400">
@@ -397,11 +397,11 @@ export const HeroSimulator: React.FC<HeroSimulatorProps> = ({
                 <div className="flex flex-wrap items-end justify-between gap-2">
                   <label
                     htmlFor="loan-months-range"
-                    className="text-sm font-bold text-[#0B1F3A]"
+                    className="text-sm font-bold text-[#040D1A]"
                   >
                     ¿En cuántos meses quieres devolverlo?
                   </label>
-                  <span className="font-display tabular-nums text-2xl font-extrabold tracking-tight text-[#0B1F3A]">
+                  <span className="font-display tabular-nums text-2xl font-extrabold tracking-tight text-[#040D1A]">
                     {months} <span className="text-base font-bold text-slate-500">meses</span>
                   </span>
                 </div>
@@ -415,7 +415,7 @@ export const HeroSimulator: React.FC<HeroSimulatorProps> = ({
                   onChange={(e) => onChangeMonths(Number(e.target.value))}
                   className="nova-slider mt-3 w-full"
                   style={{
-                    background: `linear-gradient(to right, #1d4ed8 0%, #1d4ed8 ${monthProgress}%, #e2e8f0 ${monthProgress}%, #e2e8f0 100%)`,
+                    background: `linear-gradient(to right, #00B494 0%, #00B494 ${monthProgress}%, #E4E9EE ${monthProgress}%, #E4E9EE 100%)`,
                   }}
                 />
                 <div className="mt-2 flex justify-between text-[11px] font-medium tabular-nums text-slate-400">
@@ -443,7 +443,7 @@ export const HeroSimulator: React.FC<HeroSimulatorProps> = ({
 
               {/* Profile */}
               <div className="mt-7">
-                <span className="text-sm font-bold text-[#0B1F3A]">Perfil</span>
+                <span className="text-sm font-bold text-[#040D1A]">Perfil</span>
                 <div className="mt-2.5 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
                   {profiles.map((profile) => {
                     const active = profile.id === profileId;
@@ -492,7 +492,7 @@ export const HeroSimulator: React.FC<HeroSimulatorProps> = ({
             </div>
 
             {/* ----------------- Results panel ----------------- */}
-            <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#0B1F3A] via-[#0F294E] to-[#13386B] p-6 text-white shadow-[0_24px_70px_-40px_rgba(12,36,64,0.8)] sm:p-8">
+            <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#040D1A] via-[#0A1E35] to-[#0E2A45] p-6 text-white shadow-[0_24px_70px_-40px_rgba(12,36,64,0.8)] sm:p-8">
               <div
                 className="pointer-events-none absolute inset-0 opacity-25"
                 style={{

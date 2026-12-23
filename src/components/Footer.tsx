@@ -19,8 +19,8 @@ const WhatsAppIcon: React.FC<{ className?: string }> = ({
 
 export const Footer: React.FC = () => {
   return (
-    <footer className="bg-[#08172C] text-slate-300">
-      <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
+    <footer className="bg-[#040D1A] text-[#CDDCE9]">
+      <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-12 pb-10 border-b border-white/10">
           {/* Column 1: Brand & Contact */}
           <div className="lg:col-span-4 space-y-4">
@@ -30,7 +30,7 @@ export const Footer: React.FC = () => {
             <p className="text-sm leading-relaxed text-slate-400 max-w-sm">
               Solicita tu préstamo personal o la financiación de tu empresa con
               Prestamo Nova. Proceso rápido, condiciones competitivas y respuesta
-              en 24 horas. Préstamos personales de 500€ a 50.000€ y línea Empresa
+              en 24 horas. Préstamos personales de 1.000 € a 50.000 € y línea Empresa
               de hasta 1.500.000€, 100% online en toda España.
             </p>
             <div className="flex flex-col gap-2 pt-1 text-xs">
@@ -188,7 +188,7 @@ export const Footer: React.FC = () => {
             <strong className="text-slate-300">
               Información transparente conforme a la Ley 16/2011 de Contratos de Crédito al Consumo:
             </strong>{' '}
-            Prestamo Nova ofrece préstamos personales de 500 € a 50.000 €, con
+            Prestamo Nova ofrece préstamos personales de 1.000 € a 50.000 €, con
             plazos de devolución de 12 a 84 meses, TIN fijo desde 5,10% hasta
             13,90% y TAE hasta 14,95%. La línea Empresa y Profesionales financia de
             25.000 € a 1.500.000 €, con plazos de 12 a 120 meses, TIN preferente

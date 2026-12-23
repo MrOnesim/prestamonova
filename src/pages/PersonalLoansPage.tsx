@@ -74,7 +74,7 @@ export const PersonalLoansPage: React.FC<PersonalLoansPageProps> = ({
   return (
     <div className="space-y-0">
       {/* Page Hero Header */}
-      <section className="bg-gradient-to-br from-[#0B1F3A] via-[#0F294E] to-[#13386B] text-white py-14 sm:py-20">
+      <section className="bg-gradient-to-br from-[#040D1A] via-[#0A1E35] to-[#0E2A45] text-white py-14 sm:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           {/* Breadcrumb */}
           <nav className="flex items-center gap-2 text-xs text-sky-200/80 mb-4">
@@ -88,7 +88,7 @@ export const PersonalLoansPage: React.FC<PersonalLoansPageProps> = ({
           <div className="max-w-3xl space-y-4">
             <div className="inline-flex items-center gap-2 rounded-full border border-sky-400/30 bg-white/10 px-3.5 py-1 text-xs font-bold text-sky-200">
               <User className="h-3.5 w-3.5 text-emerald-400" />
-              <span>Financiación para Particulares · Desde 500 € hasta 50.000 €</span>
+              <span>Financiación para Particulares · Desde 1.000 € hasta 50.000 €</span>
             </div>
 
             <h1 className="font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white">
@@ -130,7 +130,7 @@ export const PersonalLoansPage: React.FC<PersonalLoansPageProps> = ({
               Simulador de Préstamo Personal
             </h2>
             <p className="mt-2 text-sm text-slate-600">
-              Ajusta el importe de 500 € a 50.000 € y el plazo hasta 84 meses. La cuota es
+              Ajusta el importe de 1.000 € a 50.000 € y el plazo hasta 84 meses. La cuota es
               fija y constante durante todo el contrato.
             </p>
           </div>
@@ -189,7 +189,7 @@ export const PersonalLoansPage: React.FC<PersonalLoansPageProps> = ({
                   onChange={(e) => setAmount(Number(e.target.value))}
                   className="nova-slider w-full"
                   style={{
-                    background: `linear-gradient(to right, #1d4ed8 0%, #1d4ed8 ${amountProgress}%, #e2e8f0 ${amountProgress}%, #e2e8f0 100%)`,
+                    background: `linear-gradient(to right, #00B494 0%, #00B494 ${amountProgress}%, #E4E9EE ${amountProgress}%, #E4E9EE 100%)`,
                   }}
                 />
                 <div className="mt-2 flex justify-between text-[11px] text-slate-400 tabular-nums">
@@ -218,7 +218,7 @@ export const PersonalLoansPage: React.FC<PersonalLoansPageProps> = ({
                   onChange={(e) => setMonths(Number(e.target.value))}
                   className="nova-slider w-full"
                   style={{
-                    background: `linear-gradient(to right, #1d4ed8 0%, #1d4ed8 ${monthProgress}%, #e2e8f0 ${monthProgress}%, #e2e8f0 100%)`,
+                    background: `linear-gradient(to right, #00B494 0%, #00B494 ${monthProgress}%, #E4E9EE ${monthProgress}%, #E4E9EE 100%)`,
                   }}
                 />
                 <div className="mt-2 flex justify-between text-[11px] text-slate-400 tabular-nums">
@@ -266,7 +266,7 @@ export const PersonalLoansPage: React.FC<PersonalLoansPageProps> = ({
             </div>
 
             {/* Right Summary Box */}
-            <div className="lg:col-span-5 rounded-2xl bg-gradient-to-br from-[#0B1F3A] to-[#12315E] p-6 sm:p-8 text-white shadow-xl space-y-6">
+            <div className="lg:col-span-5 rounded-2xl bg-gradient-to-br from-[#040D1A] to-[#0A1E35] p-6 sm:p-8 text-white shadow-xl space-y-6">
               <div>
                 <span className="text-xs uppercase tracking-wider text-sky-300 font-bold">
                   Cuota Mensual Fija

@@ -484,7 +484,7 @@ export const LoanApplicationModal: React.FC<LoanApplicationModalProps> = ({
     >
       <div className="relative my-auto w-full max-w-2xl overflow-hidden rounded-2xl bg-white shadow-2xl ring-1 ring-slate-200 animate-fade-in">
         {/* Header */}
-        <div className="flex items-center justify-between bg-[#0B1F3A] px-5 py-4 text-white sm:px-7">
+        <div className="flex items-center justify-between bg-[#040D1A] px-5 py-4 text-white sm:px-7">
           <div>
             <div className="flex items-center gap-2 text-xs font-semibold text-emerald-400">
               <ShieldCheck className="h-4 w-4" />
@@ -559,7 +559,7 @@ export const LoanApplicationModal: React.FC<LoanApplicationModalProps> = ({
                     ? 'Pre-evaluación inicial favorable'
                     : 'Solicitud en estudio prioritario'}
                 </span>
-                <h4 className="font-display text-2xl font-extrabold text-[#0B1F3A]">
+                <h4 className="font-display text-2xl font-extrabold text-[#040D1A]">
                   ¡Gracias, {submittedRecord.applicantName.split(' ')[0]}!
                 </h4>
                 <p className="mx-auto max-w-md text-sm text-slate-600">
@@ -686,7 +686,7 @@ export const LoanApplicationModal: React.FC<LoanApplicationModalProps> = ({
                 <button
                   type="button"
                   onClick={resetAndClose}
-                  className="inline-flex items-center justify-center rounded-xl bg-[#0B1F3A] px-6 py-3 text-sm font-bold text-white hover:bg-slate-800 cursor-pointer"
+                  className="inline-flex items-center justify-center rounded-xl bg-[#040D1A] px-6 py-3 text-sm font-bold text-white hover:bg-slate-800 cursor-pointer"
                 >
                   Volver al inicio
                 </button>
@@ -760,7 +760,7 @@ export const LoanApplicationModal: React.FC<LoanApplicationModalProps> = ({
 
                   <div>
                     <div className="flex items-end justify-between gap-3">
-                      <label htmlFor="app-amount" className="text-sm font-bold text-[#0B1F3A]">
+                      <label htmlFor="app-amount" className="text-sm font-bold text-[#040D1A]">
                         Monto deseado
                       </label>
                       <span className="font-display tabular-nums text-2xl font-extrabold text-blue-700">
@@ -777,7 +777,7 @@ export const LoanApplicationModal: React.FC<LoanApplicationModalProps> = ({
                       onChange={(e) => setAmount(Number(e.target.value))}
                       className="nova-slider mt-3 w-full"
                       style={{
-                        background: `linear-gradient(to right, #1d4ed8 0%, #1d4ed8 ${amountProgress}%, #e2e8f0 ${amountProgress}%, #e2e8f0 100%)`,
+                        background: `linear-gradient(to right, #00B494 0%, #00B494 ${amountProgress}%, #E4E9EE ${amountProgress}%, #E4E9EE 100%)`,
                       }}
                     />
                     <div className="mt-1.5 flex justify-between text-[11px] tabular-nums text-slate-400">
@@ -790,10 +790,10 @@ export const LoanApplicationModal: React.FC<LoanApplicationModalProps> = ({
 
                   <div>
                     <div className="flex items-end justify-between gap-3">
-                      <label htmlFor="app-months" className="text-sm font-bold text-[#0B1F3A]">
+                      <label htmlFor="app-months" className="text-sm font-bold text-[#040D1A]">
                         Plazo de reembolso
                       </label>
-                      <span className="font-display tabular-nums text-xl font-extrabold text-[#0B1F3A]">
+                      <span className="font-display tabular-nums text-xl font-extrabold text-[#040D1A]">
                         {months} <span className="text-sm font-bold text-slate-500">meses</span>
                       </span>
                     </div>
@@ -807,7 +807,7 @@ export const LoanApplicationModal: React.FC<LoanApplicationModalProps> = ({
                       onChange={(e) => setMonths(Number(e.target.value))}
                       className="nova-slider mt-3 w-full"
                       style={{
-                        background: `linear-gradient(to right, #1d4ed8 0%, #1d4ed8 ${monthProgress}%, #e2e8f0 ${monthProgress}%, #e2e8f0 100%)`,
+                        background: `linear-gradient(to right, #00B494 0%, #00B494 ${monthProgress}%, #E4E9EE ${monthProgress}%, #E4E9EE 100%)`,
                       }}
                     />
                     <div className="mt-1.5 flex justify-between text-[11px] tabular-nums text-slate-400">
@@ -874,7 +874,7 @@ export const LoanApplicationModal: React.FC<LoanApplicationModalProps> = ({
                       <input
                         id="app-direct-amount"
                         type="number"
-                        min={segment === 'empresa' ? 25000 : 500}
+                        min={segment === 'empresa' ? 25000 : 1000}
                         max={config.maxAmount}
                         step={100}
                         value={amount}
@@ -884,7 +884,7 @@ export const LoanApplicationModal: React.FC<LoanApplicationModalProps> = ({
                       <p className="mt-1 text-[11px] text-slate-500">
                         {segment === 'empresa'
                           ? 'Mínimo: 25.000€ | Máximo: 1.500.000€'
-                          : 'Mínimo: 500€ | Máximo: 250.000€'}
+                          : 'Mínimo: 1.000 € | Máximo: 50.000 €'}
                       </p>
                     </div>
 
@@ -924,7 +924,7 @@ export const LoanApplicationModal: React.FC<LoanApplicationModalProps> = ({
                     <div className="flex flex-wrap items-center justify-between gap-3">
                       <div>
                         <div className="text-xs text-slate-500">Cuota mensual estimada</div>
-                        <div className="font-display tabular-nums text-2xl font-extrabold text-[#0B1F3A]">
+                        <div className="font-display tabular-nums text-2xl font-extrabold text-[#040D1A]">
                           {formatCurrencyES(calc.monthlyPayment)}
                           <span className="text-xs font-normal text-slate-500"> /mes</span>
                         </div>
@@ -1232,7 +1232,7 @@ export const LoanApplicationModal: React.FC<LoanApplicationModalProps> = ({
                   <div className="rounded-2xl border border-dashed border-slate-300 bg-slate-50/70 p-4">
                     <div className="flex items-center gap-2">
                       <FileText className="h-4 w-4 text-blue-700" />
-                      <span className="text-sm font-bold text-[#0B1F3A]">
+                      <span className="text-sm font-bold text-[#040D1A]">
                         Documentación justificativa
                       </span>
                     </div>
@@ -1334,7 +1334,7 @@ export const LoanApplicationModal: React.FC<LoanApplicationModalProps> = ({
                 <div className="space-y-4 animate-fade-in">
                   <div className="rounded-2xl border border-slate-200 bg-slate-50 p-4">
                     <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-2.5">
-                      <span className="font-display text-sm font-bold text-[#0B1F3A]">
+                      <span className="font-display text-sm font-bold text-[#040D1A]">
                         Resumen de tu solicitud
                       </span>
                       <span className="rounded-md bg-blue-100 px-2 py-0.5 text-[11px] font-bold text-blue-800">
