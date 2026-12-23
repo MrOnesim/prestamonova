@@ -196,7 +196,7 @@ export const HeroSimulator: React.FC<HeroSimulatorProps> = ({
                 <span>
                   {segment === 'personal'
                     ? 'TIN fijo desde 5,10%'
-                    : 'TIN preferente desde 3,65%'}
+                    : 'TIN preferente desde 4,65%'}
                 </span>
               </div>
             </div>

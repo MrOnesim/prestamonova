@@ -172,7 +172,7 @@ const EMPRESA_PRIVILEGES: Privilege[] = [
   },
   {
     id: 'emp-tin',
-    title: 'TIN preferente desde 3,65%',
+    title: 'TIN preferente desde 4,65%',
     icon: 'trendingUp',
     description:
       'Condiciones específicas para autónomos, pymes y sociedades, con tipo fijo durante toda la vida del préstamo.',
@@ -224,7 +224,7 @@ export const LOAN_PURPOSES: LoanPurposeOption[] = [
     defaultMonths: 60,
     badge: 'TIN bonificado',
     description:
-      'Renueva tu cocina, baño o vivienda, instala placas solares o mejora el aislamiento con plazos cómodos de hasta 120 meses.',
+      'Renueva tu cocina, baño o vivienda, instala placas solares o mejora el aislamiento con plazos cómodos de hasta 240 meses.',
     perks: ['TIN bonificado desde 5,45%', 'Sin hipoteca ni aval', 'Desembolso en 24-48h'],
   },
   {
@@ -398,7 +398,7 @@ export const SEGMENT_CONFIG: Record<LoanSegment, SegmentConfig> = {
     monthPresets: [12, 24, 48, 84, 120],
     monthTicks: [12, 60, 120],
     tinMin: 5.1,
-    tinMax: 13.9,
+    tinMax: 5.1,
     taeMax: 14.95,
     defaultAmount: 10000,
     defaultMonths: 48,
@@ -445,8 +445,8 @@ export const SEGMENT_CONFIG: Record<LoanSegment, SegmentConfig> = {
     monthStep: 6,
     monthPresets: [12, 24, 48, 120, 240],
     monthTicks: [12, 120, 240],
-    tinMin: 3.65,
-    tinMax: 9.5,
+    tinMin: 4.65,
+    tinMax: 9.0,
     taeMax: 11.2,
     defaultAmount: 300000,
     defaultMonths: 84,
@@ -595,7 +595,7 @@ export const NOVA_FAQS = [
     id: 'faq-8',
     question: '¿Qué privilegios tiene un préstamo de empresa frente a uno personal?',
     answer:
-      'La financiación empresarial parte de un TIN preferente desde 3,65%, permite importes de hasta 1.500.000 € y plazos de hasta 240 meses, e incluye carencia inicial de hasta 6 meses, estudio con tu plan de negocio y un asesor dedicado. Los préstamos personales van de 1.000 € a 50.000 €, hasta 120 meses, con respuesta en 24 horas y sin aval.',
+      'La financiación empresarial parte de un TIN preferente desde 4,65%, permite importes de hasta 1.500.000 € y plazos de hasta 240 meses, e incluye carencia inicial de hasta 6 meses, estudio con tu plan de negocio y un asesor dedicado. Los préstamos personales van de 1.000 € a 50.000 €, hasta 120 meses, con respuesta en 24 horas y sin aval.',
   },
 ];
 
@@ -782,7 +782,7 @@ export interface FullLoanFormData {
   annualTurnover?: number;
   iban?: string;
   comments?: string;
-  docs?: Record<string, string>;
+  docs?: Record<string, string | { name: string; dataUrl: string; type: string }>;
 }
 
 export function generateLoanWhatsappText(data: FullLoanFormData): string {

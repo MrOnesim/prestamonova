@@ -372,27 +372,44 @@ const DetailModal: React.FC<DetailModalProps> = ({
               </p>
             ) : (
               <ul className="mt-2.5 space-y-2">
-                {submission.documents.map((d) => (
-                  <li
-                    key={d.kind}
-                    className="flex items-center justify-between gap-3 rounded-xl border border-emerald-200 bg-emerald-50/60 px-3 py-2 text-xs"
-                  >
-                    <span className="flex items-center gap-2 truncate font-semibold text-emerald-900">
-                      <Paperclip className="h-3.5 w-3.5 shrink-0" />
-                      <span className="truncate">
-                        {d.kindLabel}: {d.fileName}
-                      </span>
-                    </span>
-                    <span className="shrink-0 text-[10px] font-bold uppercase text-emerald-700">
-                      Pendiente de recibir
-                    </span>
-                  </li>
-                ))}
+                {submission.documents.map((d) => {
+                  const isImage = d.type?.startsWith('image/') && d.dataUrl;
+                  return (
+                    <li key={d.kind} className="space-y-2">
+                      <div className="flex items-center justify-between gap-3 rounded-xl border border-emerald-200 bg-emerald-50/60 px-3 py-2 text-xs">
+                        <span className="flex items-center gap-2 truncate font-semibold text-emerald-900">
+                          <Paperclip className="h-3.5 w-3.5 shrink-0" />
+                          <span className="truncate">{d.kindLabel}: {d.fileName}</span>
+                        </span>
+                        <span className="shrink-0 text-[10px] font-bold uppercase text-emerald-700">
+                          {isImage ? 'Disponible' : 'Pendiente de recibir'}
+                        </span>
+                      </div>
+                      {isImage && d.dataUrl && (
+                        <div className="flex items-center justify-center">
+                          <a
+                            href={d.dataUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-block max-w-full rounded-lg border border-emerald-200 bg-white p-1 shadow-sm"
+                          >
+                            <img
+                              src={d.dataUrl}
+                              alt={d.fileName}
+                              className="max-h-48 max-w-full rounded-md object-contain"
+                            />
+                          </a>
+                        </div>
+                      )}
+                    </li>
+                  );
+                })}
               </ul>
             )}
             <p className="mt-2 text-[11px] leading-relaxed text-slate-400">
-              Los archivos no se suben al servidor: el formulario solo registra el nombre
-              del archivo. Solicita el documento al cliente por WhatsApp o e-mail.
+              {submission.documents.some((d) => d.dataUrl)
+                ? 'Haz clic en la imagen para abrirla en una nueva pestaña. Los archivos se guardan localmente en el navegador.'
+                : 'Los archivos no se suben al servidor: el formulario solo registra el nombre del archivo. Solicita el documento al cliente por WhatsApp o e-mail.'}
             </p>
           </div>
 

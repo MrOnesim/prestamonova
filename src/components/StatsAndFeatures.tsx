@@ -138,7 +138,7 @@ export const StatsAndFeatures: React.FC<StatsAndFeaturesProps> = ({
             </h2>
             <p className="mt-3 text-base text-slate-600">
               {isBusiness
-                ? 'Financiación de hasta 1.500.000 € con condiciones preferentes, plazos de hasta 120 meses y un asesor dedicado a tu proyecto.'
+                ? 'Financiación de hasta 1.500.000 € con condiciones preferentes, plazos de hasta 240 meses y un asesor dedicado a tu proyecto.'
                 : 'Diseñamos una experiencia financiera rápida, segura y sin papeleos innecesarios para que cumplas tus objetivos con total tranquilidad.'}
             </p>
 
@@ -172,7 +172,7 @@ export const StatsAndFeatures: React.FC<StatsAndFeaturesProps> = ({
             </div>
             {isBusiness && (
               <p className="mt-3 text-xs font-semibold text-emerald-700">
-                Línea Empresa: hasta 1.500.000 € · TIN preferente desde 3,65% · Hasta 120
+                Línea Empresa: hasta 1.500.000 € · TIN preferente desde 4,65% · Hasta 120
                 meses
               </p>
             )}

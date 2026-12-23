@@ -99,14 +99,14 @@ export const BusinessLoansPage: React.FC<BusinessLoansPageProps> = ({
 
             <p className="text-slate-200 text-base sm:text-lg leading-relaxed">
               Autónomos, pymes y sociedades tienen condiciones específicas: tipos
-              preferentes desde 3,65% TIN, plazos flexibles de hasta 120 meses, carencia
+              preferentes desde 4,65% TIN, plazos flexibles de hasta 240 meses, carencia
               inicial opcional de hasta 6 meses y un asesor dedicado a tu plan de negocio.
             </p>
 
             <div className="flex flex-wrap items-center gap-4 pt-2 text-xs text-slate-300">
               <span className="flex items-center gap-1.5">
                 <TrendingUp className="h-4 w-4 text-emerald-400" />
-                TIN preferente desde 3,65%
+                TIN preferente desde 4,65%
               </span>
               <span className="flex items-center gap-1.5">
                 <Calendar className="h-4 w-4 text-emerald-400" />
@@ -132,7 +132,7 @@ export const BusinessLoansPage: React.FC<BusinessLoansPageProps> = ({
               Calcula la Financiación de Tu Negocio
             </h2>
             <p className="mt-2 text-sm text-slate-600">
-              Importes desde 25.000 € hasta 1.500.000 € y plazos de 12 a 120 meses. Cuota fija y
+              Importes desde 25.000 € hasta 1.500.000 € y plazos de 12 a 240 meses. Cuota fija y
               estudio rápido sin comisiones ocultas.
             </p>
           </div>
@@ -226,7 +226,7 @@ export const BusinessLoansPage: React.FC<BusinessLoansPageProps> = ({
                 <div className="mt-2 flex justify-between text-[11px] text-slate-400 tabular-nums">
                   <span>12 meses</span>
                   <span>60 meses</span>
-                  <span>120 meses</span>
+                  <span>240 meses</span>
                 </div>
               </div>
 

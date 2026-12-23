@@ -43,7 +43,7 @@ export const ServicesAndProcess: React.FC<ServicesAndProcessProps> = ({
           step: '01',
           icon: FileText,
           title: 'Define tu objetivo y simula tu financiación',
-          desc: 'Elige finalidad, importe (desde 25.000 € hasta 1.500.000 €) y plazo (de 12 a 120 meses). La cuota se calcula al instante.',
+          desc: 'Elige finalidad, importe (desde 25.000 € hasta 1.500.000 €) y plazo (de 12 a 240 meses). La cuota se calcula al instante.',
         },
         {
           step: '02',
@@ -98,7 +98,7 @@ export const ServicesAndProcess: React.FC<ServicesAndProcessProps> = ({
             </h2>
             <p className="mt-3 text-base text-slate-600">
               {isBusiness
-                ? 'Desde 25.000 € hasta 1.500.000 €, con plazos de 12 a 120 meses, carencia inicial opcional y un asesor dedicado.'
+                ? 'Desde 25.000 € hasta 1.500.000 €, con plazos de 12 a 240 meses, carencia inicial opcional y un asesor dedicado.'
                 : 'Desde 1.000 € hasta 50.000 € con cuota fija mensual, sin avales y 100% online. Selecciona el préstamo que mejor encaja contigo.'}
             </p>
           </div>
@@ -219,7 +219,7 @@ export const ServicesAndProcess: React.FC<ServicesAndProcessProps> = ({
                     <ArrowRight className="h-4 w-4" />
                   </button>
                   <span className="text-xs text-slate-300">
-                    TIN preferente desde 3,65% · Hasta 120 meses · Carencia inicial opcional
+                    TIN preferente desde 4,65% · Hasta 240 meses · Carencia inicial opcional
                   </span>
                 </div>
               </div>

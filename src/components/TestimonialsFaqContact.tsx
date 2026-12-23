@@ -526,9 +526,9 @@ export const TestimonialsFaqContact: React.FC<TestimonialsFaqContactProps> = ({
             <p>
               <strong className="text-slate-300">Información transparente conforme a la Ley 16/2011 de Contratos de Crédito al Consumo:</strong>{' '}
               Prestamo Nova ofrece préstamos personales de 1.000 € a 50.000 €, con plazos de
-              devolución de 12 a 84 meses, TIN fijo desde 5,10% hasta 13,90% y TAE hasta
+              devolución de 12 a 120 meses, TIN fijo de 5,10% y TAE según la oferta definitiva.
               14,95%. La línea Empresa y Profesionales financia de 25.000 € a 1.500.000 €, con
-              plazos de 12 a 120 meses, TIN preferente desde 3,65% hasta 9,50%, TAE hasta
+              plazos de 12 a 240 meses, TIN preferente desde 4,65% hasta 9%, TAE hasta
               11,20% y carencia inicial opcional de hasta 6 meses. Las condiciones finales se
               determinan en función del importe, el plazo y el análisis de solvencia. Comisión
               de apertura: 0,00 €. Cancelación anticipada total o parcial: 0,00 %.

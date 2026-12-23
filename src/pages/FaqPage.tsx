@@ -77,7 +77,7 @@ const ALL_FAQS: FaqItem[] = [
     categoryLabel: 'Empresas',
     question: '¿Qué importe máximo puedo solicitar para mi empresa o actividad como autónomo?',
     answer:
-      'La línea Empresa y Profesionales permite financiar hasta 1.500.000 € para autónomos, pymes y sociedades, con plazos de 12 a 120 meses, tipo preferente desde 3,65% TIN y carencia de hasta 6 meses.',
+      'La línea Empresa y Profesionales permite financiar hasta 1.500.000 € para autónomos, pymes y sociedades, con plazos de 12 a 240 meses, tipo preferente desde 4,65% TIN y carencia de hasta 6 meses.',
   },
   {
     id: 'faq-8',

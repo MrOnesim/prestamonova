@@ -65,6 +65,12 @@ interface LoanApplicationModalProps {
 
 type DocKey = 'idFront' | 'idBack' | 'incomeProof';
 
+interface DocFile {
+  name: string;
+  dataUrl: string;
+  type: string;
+}
+
 const STEP_LABELS = ['Tu préstamo', 'Tu identidad', 'Tu situación', 'Resumen'];
 
 const EMPLOYMENT_OPTIONS = [
@@ -168,10 +174,10 @@ export const LoanApplicationModal: React.FC<LoanApplicationModalProps> = ({
   const [seniority, setSeniority] = useState(SENIORITY_OPTIONS[2]);
   const [annualTurnover, setAnnualTurnover] = useState<string>('');
   const [iban, setIban] = useState('');
-  const [docs, setDocs] = useState<Record<DocKey, string>>({
-    idFront: '',
-    idBack: '',
-    incomeProof: '',
+  const [docs, setDocs] = useState<Record<DocKey, DocFile | null>>({
+    idFront: null,
+    idBack: null,
+    incomeProof: null,
   });
 
   // Step 4 — Récapitulatif
@@ -200,7 +206,7 @@ export const LoanApplicationModal: React.FC<LoanApplicationModalProps> = ({
     setAcceptPrivacy(false);
     setAcceptMarketing(false);
     setComments('');
-    setDocs({ idFront: '', idBack: '', incomeProof: '' });
+    setDocs({ idFront: null, idBack: null, incomeProof: null });
   }, [
     isOpen,
     initialSegment,
@@ -325,7 +331,17 @@ export const LoanApplicationModal: React.FC<LoanApplicationModalProps> = ({
   const handleFile = (key: DocKey, e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (file) {
-      setDocs((prev) => ({ ...prev, [key]: file.name }));
+      // Limite de taille raisonnable pour localStorage (~5MB max par fichier)
+      if (file.size > 5 * 1024 * 1024) {
+        setErrorMsg(`El archivo "${file.name}" supera los 5 MB. Por favor, usa un archivo más pequeño.`);
+        return;
+      }
+      const reader = new FileReader();
+      reader.onload = (event) => {
+        const dataUrl = event.target?.result as string;
+        setDocs((prev) => ({ ...prev, [key]: { name: file.name, dataUrl, type: file.type } }));
+      };
+      reader.readAsDataURL(file);
     }
     e.target.value = '';
   };
@@ -896,13 +912,13 @@ export const LoanApplicationModal: React.FC<LoanApplicationModalProps> = ({
                         id="app-direct-months"
                         type="number"
                         min={1}
-                        max={150}
+                        max={config.maxMonths}
                         step={1}
                         value={months}
                         onChange={(e) => setMonths(Number(e.target.value))}
                         className={`${inputClass} tabular-nums`}
                       />
-                      <p className="mt-1 text-[11px] text-slate-500">Entre 1 y 150 meses</p>
+                      <p className="mt-1 text-[11px] text-slate-500">Personal: 12 a 120 meses · Empresa: 12 a 240 meses</p>
                     </div>
 
                     <div>
@@ -1242,39 +1258,71 @@ export const LoanApplicationModal: React.FC<LoanApplicationModalProps> = ({
                     </p>
 
                     <div className="mt-3.5 grid grid-cols-1 gap-2.5 sm:grid-cols-3">
-                      {docSlots.map((slot) => (
-                        <div key={slot.key}>
-                          <span className="mb-1 block text-[11px] font-semibold text-slate-600">
-                            {slot.label}
-                          </span>
-                          {docs[slot.key] ? (
-                            <div className="flex items-center justify-between gap-2 rounded-xl border border-emerald-200 bg-emerald-50 px-3 py-2 text-xs text-emerald-900">
-                              <span className="truncate">{docs[slot.key]}</span>
-                              <button
-                                type="button"
-                                onClick={() =>
-                                  setDocs((prev) => ({ ...prev, [slot.key]: '' }))
-                                }
-                                className="shrink-0 rounded p-0.5 text-emerald-700 hover:bg-emerald-100 cursor-pointer"
-                                aria-label={`Eliminar ${slot.label}`}
-                              >
-                                <Trash2 className="h-3.5 w-3.5" />
-                              </button>
-                            </div>
-                          ) : (
-                            <label className="flex cursor-pointer items-center justify-center gap-1.5 rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-xs font-semibold text-slate-700 hover:border-blue-400 hover:text-blue-700">
-                              <Upload className="h-3.5 w-3.5 shrink-0" />
-                              <span>Elegir archivo</span>
-                              <input
-                                type="file"
-                                accept=".jpg,.jpeg,.png,.pdf"
-                                className="hidden"
-                                onChange={(e) => handleFile(slot.key, e)}
-                              />
-                            </label>
-                          )}
-                        </div>
-                      ))}
+                      {docSlots.map((slot) => {
+                        const doc = docs[slot.key];
+                        const isImage = doc && doc.type.startsWith('image/');
+                        return (
+                          <div key={slot.key}>
+                            <span className="mb-1 block text-[11px] font-semibold text-slate-600">
+                              {slot.label}
+                            </span>
+                            {doc ? (
+                              <div className="rounded-xl border border-emerald-200 bg-emerald-50 p-2">
+                                {isImage ? (
+                                  <div className="flex flex-col items-center gap-1.5">
+                                    <img
+                                      src={doc.dataUrl}
+                                      alt={doc.name}
+                                      className="max-h-32 max-w-full rounded-lg border border-emerald-200 object-contain"
+                                    />
+                                    <div className="flex items-center justify-between gap-2 w-full">
+                                      <span className="text-xs truncate font-medium text-emerald-900">{doc.name}</span>
+                                      <button
+                                        type="button"
+                                        onClick={() =>
+                                          setDocs((prev) => ({ ...prev, [slot.key]: null }))
+                                        }
+                                        className="shrink-0 rounded p-0.5 text-emerald-700 hover:bg-emerald-100 cursor-pointer"
+                                        aria-label={`Eliminar ${slot.label}`}
+                                      >
+                                        <Trash2 className="h-3.5 w-3.5" />
+                                      </button>
+                                    </div>
+                                  </div>
+                                ) : (
+                                  <div className="flex items-center justify-between gap-2">
+                                    <div className="flex items-center gap-2">
+                                      <FileText className="h-4 w-4 text-emerald-700" />
+                                      <span className="text-xs truncate font-medium text-emerald-900 max-w-[180px]">{doc.name}</span>
+                                    </div>
+                                    <button
+                                      type="button"
+                                      onClick={() =>
+                                        setDocs((prev) => ({ ...prev, [slot.key]: null }))
+                                      }
+                                      className="shrink-0 rounded p-0.5 text-emerald-700 hover:bg-emerald-100 cursor-pointer"
+                                      aria-label={`Eliminar ${slot.label}`}
+                                    >
+                                      <Trash2 className="h-3.5 w-3.5" />
+                                    </button>
+                                  </div>
+                                )}
+                              </div>
+                            ) : (
+                              <label className="flex cursor-pointer items-center justify-center gap-1.5 rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-xs font-semibold text-slate-700 hover:border-blue-400 hover:text-blue-700">
+                                <Upload className="h-3.5 w-3.5 shrink-0" />
+                                <span>Elegir archivo</span>
+                                <input
+                                  type="file"
+                                  accept=".jpg,.jpeg,.png,.pdf"
+                                  className="hidden"
+                                  onChange={(e) => handleFile(slot.key, e)}
+                                />
+                              </label>
+                            )}
+                          </div>
+                        );
+                      })}
                     </div>
                   </div>
 

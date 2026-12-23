@@ -36,7 +36,7 @@ export const LegalPage: React.FC = () => {
       title: 'Condiciones Generales e Información Precontractual (INE)',
       subtitle: 'Ley 16/2011, de 24 de junio, de Contratos de Crédito al Consumo',
       paragraphs: [
-        'Importes y plazos: Línea Personal, de 1.000 € a 50.000 € en cuotas mensuales constantes de 12 a 84 meses (TIN fijo desde 5,10% hasta 13,90% y TAE hasta 14,95%). Línea Empresa y Profesionales: de 25.000 € a 1.500.000 €, con plazos de 12 a 120 meses, TIN preferente desde 3,65% hasta 9,50%, TAE hasta 11,20% y carencia inicial opcional de hasta 6 meses.',
+        'Importes y plazos: Línea Personal, de 1.000 € a 50.000 € en cuotas mensuales constantes de 12 a 120 meses (TIN fijo de 5,10%). Línea Empresa y Profesionales: de 25.000 € a 1.500.000 €, con plazos de 12 a 240 meses, TIN preferente desde 4,65% hasta 9%, TAE hasta 11,20% y carencia inicial opcional de hasta 6 meses.',
         'Sin letra pequeña ni costes ocultos: Comisión de estudio: 0,00 %. Comisión de apertura: 0,00 %. Cancelación anticipada total o parcial: sin penalizaciones (0,00 %), conforme a nuestras condiciones transparentes al consumidor.',
         'Derecho de desistimiento: Conforme al artículo 28 de la Ley 16/2011, dispones de un plazo de 14 días naturales desde la firma del contrato para desistir del préstamo sin necesidad de indicar los motivos y sin penalización alguna.',
       ],

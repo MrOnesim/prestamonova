@@ -279,24 +279,19 @@ export const HomePage: React.FC<HomePageProps> = ({
         />
 
         <div className="relative mx-auto w-full max-w-5xl px-4 text-center sm:px-8">
-          <span className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-1.5 font-sans text-[11px] font-bold uppercase tracking-[0.16em] text-white/90 backdrop-blur-sm">
-            <span className="h-2 w-2 rounded-full bg-[#33C4A8]" />
-            Financiación 100% online · España
-          </span>
-
-          <h1 className="animate-reveal mt-8 text-4xl leading-[1.03] text-white sm:text-5xl md:text-6xl lg:text-7xl">
+          <h1 className="animate-reveal mt-12 text-4xl leading-[1.03] text-white sm:text-5xl md:text-6xl lg:text-7xl">
             Préstamo personal
             <br />
             <span className="text-[#33C4A8]">con condiciones claras</span>
           </h1>
 
-          <p className="animate-reveal mx-auto mt-7 max-w-3xl font-sans text-base leading-relaxed text-white/90 sm:text-xl">
+          <p className="animate-reveal mx-auto mt-6 max-w-3xl font-sans text-base leading-relaxed text-white/90 sm:text-xl">
             De 1.000 € a 50.000 € a tipo fijo, sin aval y sin comisión de apertura.
             Crédito ofrecido y concedido en 24 horas, a la demanda. Y hasta 1.500.000 €
             para tu empresa. La oferta definitiva depende del estudio de tu expediente.
           </p>
 
-          <div className="mt-9 flex flex-col items-center justify-center gap-3.5 sm:flex-row">
+          <div className="mt-8 flex flex-col items-center justify-center gap-3.5 sm:flex-row">
             <a href="#simulador" className="btn-pill btn-pill-primary px-8 py-4 text-base">
               <span>Iniciar la simulación</span>
               <ArrowRight className="h-5 w-5" />
@@ -310,7 +305,7 @@ export const HomePage: React.FC<HomePageProps> = ({
             </button>
           </div>
 
-          <div className="mt-9 flex flex-wrap items-center justify-center gap-2.5">
+          <div className="mt-8 flex flex-wrap items-center justify-center gap-2.5">
             {[
               { icon: ShieldCheck, text: 'Seguridad bancaria' },
               { icon: Landmark, text: 'Sin aval ni fiador' },
@@ -326,12 +321,12 @@ export const HomePage: React.FC<HomePageProps> = ({
             ))}
           </div>
 
-          <p className="mt-6 font-sans text-xs text-white/60">
+          <p className="mt-5 font-sans text-xs text-white/60">
             Simulación gratuita, sin compromiso
           </p>
 
           {/* Miniaturas de proyectos, como en la referencia */}
-          <div className="mt-12 hidden items-center justify-center gap-3 sm:flex">
+          <div className="mt-10 hidden items-center justify-center gap-3 sm:flex">
             {[
               'Un hogar renovado',
               'Tu próximo vehículo',

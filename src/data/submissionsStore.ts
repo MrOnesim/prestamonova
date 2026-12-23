@@ -18,6 +18,8 @@ export interface DocumentEntry {
   kind: 'idFront' | 'idBack' | 'incomeProof';
   kindLabel: string;
   fileName: string;
+  dataUrl?: string;
+  type?: string;
 }
 
 export interface AdminSubmission
@@ -117,13 +119,20 @@ function persistAll(list: AdminSubmission[]): void {
 export function saveSubmission(data: FullLoanFormData): AdminSubmission {
   const list = getSubmissions();
   const documents: DocumentEntry[] = data.docs
-    ? (Object.entries(data.docs) as [DocumentEntry['kind'], string][])
-        .filter(([, fileName]) => Boolean(fileName))
-        .map(([kind, fileName]) => ({
-          kind,
-          kindLabel: DOC_LABELS[kind],
-          fileName,
-        }))
+    ? (Object.entries(data.docs) as [DocumentEntry['kind'], string | { name: string; dataUrl: string; type: string }][])
+        .filter(([, val]) => Boolean(val))
+        .map(([kind, val]) => {
+          if (typeof val === 'string') {
+            return { kind, kindLabel: DOC_LABELS[kind], fileName: val };
+          }
+          return {
+            kind,
+            kindLabel: DOC_LABELS[kind],
+            fileName: val.name,
+            dataUrl: val.dataUrl,
+            type: val.type,
+          };
+        })
     : [];
 
   const submission: AdminSubmission = {

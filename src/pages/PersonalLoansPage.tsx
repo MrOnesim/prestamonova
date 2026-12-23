@@ -130,7 +130,7 @@ export const PersonalLoansPage: React.FC<PersonalLoansPageProps> = ({
               Simulador de Préstamo Personal
             </h2>
             <p className="mt-2 text-sm text-slate-600">
-              Ajusta el importe de 1.000 € a 50.000 € y el plazo hasta 84 meses. La cuota es
+              Ajusta el importe de 1.000 € a 50.000 € y el plazo hasta 120 meses. La cuota es
               fija y constante durante todo el contrato.
             </p>
           </div>
@@ -224,7 +224,7 @@ export const PersonalLoansPage: React.FC<PersonalLoansPageProps> = ({
                 <div className="mt-2 flex justify-between text-[11px] text-slate-400 tabular-nums">
                   <span>12 meses</span>
                   <span>48 meses</span>
-                  <span>84 meses</span>
+                  <span>120 meses</span>
                 </div>
               </div>
 

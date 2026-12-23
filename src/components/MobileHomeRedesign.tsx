@@ -24,15 +24,15 @@ import {
 const TEST_SCENARIOS = [
   {
     id: 'personal-reform',
-    label: 'Rénover ma maison',
+    label: 'Rï¿½nover ma maison',
     icon: '??',
     segment: 'personal',
     amount: 25000,
-    months: 84,
+    months: 120,
     purpose: 'reform',
     profile: 'standard',
     description: 'Travaux, cuisine, salle de bain...',
-    ctaLabel: 'Tester 25 000 € / 7 ans',
+    ctaLabel: 'Tester 25 000 ï¿½ / 10 ans',
   },
   {
     id: 'personal-car',
@@ -44,47 +44,47 @@ const TEST_SCENARIOS = [
     purpose: 'vehicle',
     profile: 'standard',
     description: 'Neuve ou occasion, sans apport',
-    ctaLabel: 'Tester 18 000 € / 5 ans',
+    ctaLabel: 'Tester 18 000 ï¿½ / 5 ans',
   },
   {
     id: 'business-growth',
-    label: 'Développer mon activité',
+    label: 'Dï¿½velopper mon activitï¿½',
     icon: '??',
     segment: 'empresa',
     amount: 50000,
     months: 72,
     purpose: 'working_capital',
     profile: 'autonomo',
-    description: 'Trésorerie, matériel, expansion',
-    ctaLabel: 'Tester 50 000 € / 6 ans',
+    description: 'Trï¿½sorerie, matï¿½riel, expansion',
+    ctaLabel: 'Tester 50 000 ï¿½ / 6 ans',
   },
 ] as const;
 
 // ============================================================================
-// QUESTIONS FRÉQUENTES (Format accordéon mobile)
+// QUESTIONS FRï¿½QUENTES (Format accordï¿½on mobile)
 // ============================================================================
 
 const FAQ_ITEMS = [
   {
-    q: 'Combien de temps pour obtenir une réponse ?',
-    a: 'Moins de 24h ouvrées après envoi du dossier complet. Notre équipe analyse chaque demande rapidement.',
+    q: 'Combien de temps pour obtenir une rï¿½ponse ?',
+    a: 'Moins de 24h ouvrï¿½es aprï¿½s envoi du dossier complet. Notre ï¿½quipe analyse chaque demande rapidement.',
   },
   {
     q: 'Y a-t-il des frais de dossier ou d\'ouverture ?',
-    a: 'Non. 0 € de commission d\'ouverture, 0 € de frais de dossier. La transparence est notre priorité.',
+    a: 'Non. 0 ï¿½ de commission d\'ouverture, 0 ï¿½ de frais de dossier. La transparence est notre prioritï¿½.',
   },
   {
     q: 'Puis-je rembourser par anticipation ?',
-    a: 'Oui, sans pénalités. La cancellation anticipée est gratuite à tout moment.',
+    a: 'Oui, sans pï¿½nalitï¿½s. La cancellation anticipï¿½e est gratuite ï¿½ tout moment.',
   },
   {
     q: 'Faut-il changer de banque ?',
-    a: 'Non. Le prêt est indépendant de votre banque actuelle. Les virements se font sur votre compte habituel.',
+    a: 'Non. Le prï¿½t est indï¿½pendant de votre banque actuelle. Les virements se font sur votre compte habituel.',
   },
 ];
 
 // ============================================================================
-// TÉMOIGNAGES (Carousel mobile simple)
+// Tï¿½MOIGNAGES (Carousel mobile simple)
 // ============================================================================
 
 const TESTIMONIALS = [
@@ -92,19 +92,19 @@ const TESTIMONIALS = [
     name: 'Marie D.',
     city: 'Madrid',
     stars: 5,
-    text: 'J\'ai obtenu 22 000 € pour ma rénovation en 48h. Processus simple, taux fixe, zero surprise.',
+    text: 'J\'ai obtenu 22 000 ï¿½ pour ma rï¿½novation en 48h. Processus simple, taux fixe, zero surprise.',
   },
   {
     name: 'Carlos R.',
     city: 'Barcelone',
     stars: 5,
-    text: 'Pour mon food-truck, 45 000 € avec 6 mois de carence. Mon conseiller a tout géré par WhatsApp.',
+    text: 'Pour mon food-truck, 45 000 ï¿½ avec 6 mois de carence. Mon conseiller a tout gï¿½rï¿½ par WhatsApp.',
   },
   {
     name: 'Ana L.',
     city: 'Valence',
     stars: 5,
-    text: 'Regroupé mes 3 crédits en un seul. Mensualité divisée par 2. Je dors tranquille maintenant.',
+    text: 'Regroupï¿½ mes 3 crï¿½dits en un seul. Mensualitï¿½ divisï¿½e par 2. Je dors tranquille maintenant.',
   },
 ];
 
@@ -121,13 +121,13 @@ export const MobileHomeRedesign: React.FC<{ onOpenApply: () => void }> = ({
   const [openFaqIndex, setOpenFaqIndex] = useState<number | null>(null);
   const [testimonialIndex, setTestimonialIndex] = useState(0);
 
-  // Générer le message WhatsApp pré-rempli
+  // Gï¿½nï¿½rer le message WhatsApp prï¿½-rempli
   const generateWhatsAppMessage = (scenario: typeof TEST_SCENARIOS[0]) => {
     const labels: Record<string, string> = {
-      'personal': 'Prêt Personnel',
-      'empresa': 'Prêt Entreprise',
-      'reform': 'Rénovation',
-      'vehicle': 'Véhicule',
+      'personal': 'Prï¿½t Personnel',
+      'empresa': 'Prï¿½t Entreprise',
+      'reform': 'Rï¿½novation',
+      'vehicle': 'Vï¿½hicule',
       'working_capital': 'Fonds de roulement',
     };
     
@@ -137,17 +137,17 @@ export const MobileHomeRedesign: React.FC<{ onOpenApply: () => void }> = ({
     const monthlyPayment = scenario.amount * monthlyRate * Math.pow(1 + monthlyRate, scenario.months) / (Math.pow(1 + monthlyRate, scenario.months) - 1);
     const totalPayment = monthlyPayment * scenario.months;
 
-    return `*SIMULATION PRÊT - PRESTAMO NOVA*
+    return `*SIMULATION PRï¿½T - PRESTAMO NOVA*
 ????????????????????
 ?? *Type:* ${labels[scenario.segment]}
 ?? *Projet:* ${labels[scenario.purpose] || scenario.label}
-?? *Montant:* ${scenario.amount.toLocaleString('fr-FR')} €
-?? *Durée:* ${scenario.months} mois (${scenario.months/12} ans)
-?? *Mensualité estimée:* ${monthlyPayment.toFixed(2).replace('.', ',')} €/mois
+?? *Montant:* ${scenario.amount.toLocaleString('fr-FR')} ï¿½
+?? *Durï¿½e:* ${scenario.months} mois (${scenario.months/12} ans)
+?? *Mensualitï¿½ estimï¿½e:* ${monthlyPayment.toFixed(2).replace('.', ',')} ï¿½/mois
 ?? *TIN fixe:* ${tin}% | *TAE:* ~${(tin + 0.3).toFixed(1)}%
-?? *Total à rembourser:* ${totalPayment.toFixed(2).replace('.', ',')} €
+?? *Total ï¿½ rembourser:* ${totalPayment.toFixed(2).replace('.', ',')} ï¿½
 ????????????????????
-Bonjour, j'ai fait cette simulation et je souhaite être contacté pour avancer sur mon dossier.`;
+Bonjour, j'ai fait cette simulation et je souhaite ï¿½tre contactï¿½ pour avancer sur mon dossier.`;
   };
 
   const handleScenarioClick = (scenario: typeof TEST_SCENARIOS[0]) => {
@@ -199,12 +199,12 @@ Bonjour, j'ai fait cette simulation et je souhaite être contacté pour avancer su
           {/* Badge de confiance */}
           <div className="inline-flex items-center gap-2 rounded-full bg-white/15 backdrop-blur-sm px-4 py-2 mb-6 border border-white/20">
             <CheckCircle2 className="h-4 w-4 text-emerald-300" />
-            <span className="text-sm font-semibold text-white">Réponse en &lt; 24h · 100% en ligne</span>
+            <span className="text-sm font-semibold text-white">Rï¿½ponse en &lt; 24h ï¿½ 100% en ligne</span>
           </div>
 
           {/* Titre principal */}
           <h1 className="font-display text-3xl sm:text-4xl font-extrabold leading-tight text-white mb-4">
-            Votre projet mérite
+            Votre projet mï¿½rite
             <br />
             <span className="bg-gradient-to-r from-emerald-300 to-sky-300 bg-clip-text text-transparent">
               le bon financement
@@ -213,19 +213,19 @@ Bonjour, j'ai fait cette simulation et je souhaite être contacté pour avancer su
 
           {/* Sous-titre */}
           <p className="text-slate-100/90 text-base leading-relaxed mb-8 max-w-xs mx-auto">
-            Prêt personnel jusqu'à 50 000 € ou financement entreprise jusqu'à 1,5 M€.
-            Taux fixe, zéro frais caché, sans changer de banque.
+            Prï¿½t personnel jusqu'ï¿½ 50 000 ï¿½ ou financement entreprise jusqu'ï¿½ 1,5 Mï¿½.
+            Taux fixe, zï¿½ro frais cachï¿½, sans changer de banque.
           </p>
 
           {/* 2 BOUTONS PRINCIPAUX - Mobile First */}
           <div className="space-y-3">
-            {/* CTA Principal - Demander un prêt */}
+            {/* CTA Principal - Demander un prï¿½t */}
             <button
               type="button"
               onClick={onOpenApply}
               className="w-full flex items-center justify-center gap-3 rounded-2xl bg-emerald-500 px-6 py-4.5 text-lg font-extrabold text-[#07192B] shadow-xl shadow-emerald-500/30 hover:bg-emerald-400 active:scale-[0.98] transition-all cursor-pointer border-0"
             >
-              <span>Demander mon prêt</span>
+              <span>Demander mon prï¿½t</span>
               <ArrowRight className="h-6 w-6" />
             </button>
 
@@ -236,7 +236,7 @@ Bonjour, j'ai fait cette simulation et je souhaite être contacté pour avancer su
               className="w-full flex items-center justify-center gap-3 rounded-2xl bg-white/15 backdrop-blur-md border border-white/30 px-6 py-4.5 text-lg font-bold text-white hover:bg-white/25 transition-all cursor-pointer"
             >
               <Smartphone className="h-6 w-6" />
-              <span>Tester ma mensualité</span>
+              <span>Tester ma mensualitï¿½</span>
             </button>
           </div>
 
@@ -244,7 +244,7 @@ Bonjour, j'ai fait cette simulation et je souhaite être contacté pour avancer su
           <div className="mt-8 flex items-center justify-center gap-6 text-xs text-slate-200/80">
             <div className="flex items-center gap-1.5">
               <ShieldCheck className="h-4 w-4 text-emerald-300" />
-              <span>0 € frais</span>
+              <span>0 ï¿½ frais</span>
             </div>
             <div className="flex items-center gap-1.5">
               <Lock className="h-4 w-4 text-sky-300" />
@@ -264,7 +264,7 @@ Bonjour, j'ai fait cette simulation et je souhaite être contacté pour avancer su
       </section>
 
       {/* ================================================================
-          2. GRAND TEST - 3 Scénarios pré-remplis (Mobile Cards)
+          2. GRAND TEST - 3 Scï¿½narios prï¿½-remplis (Mobile Cards)
           ================================================================ */}
       <section 
         id="grand-test" 
@@ -278,10 +278,10 @@ Bonjour, j'ai fait cette simulation et je souhaite être contacté pour avancer su
               Grand Test Rapide
             </span>
             <h2 id="grand-test-title" className="font-display text-2xl sm:text-3xl font-extrabold text-[#0A2540]">
-              Choisissez votre projet, voyez la mensualité
+              Choisissez votre projet, voyez la mensualitï¿½
             </h2>
             <p className="mt-2 text-slate-600 text-sm">
-              3 scénarios réels pré-configurés. Un clic = simulation + WhatsApp prêt à envoyer.
+              3 scï¿½narios rï¿½els prï¿½-configurï¿½s. Un clic = simulation + WhatsApp prï¿½t ï¿½ envoyer.
             </p>
           </div>
 
@@ -319,7 +319,7 @@ Bonjour, j'ai fait cette simulation et je souhaite être contacté pour avancer su
                     {/* Preview details */}
                     <div className="mt-3 flex flex-wrap items-center gap-3 text-xs">
                       <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-blue-50 text-blue-700 font-medium">
-                        {scenario.amount.toLocaleString('fr-FR')} €
+                        {scenario.amount.toLocaleString('fr-FR')} ï¿½
                       </span>
                       <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-slate-100 text-slate-600 font-medium">
                         {scenario.months} mois
@@ -345,14 +345,14 @@ Bonjour, j'ai fait cette simulation et je souhaite être contacté pour avancer su
                           <Send className="h-5 w-5 text-white" />
                         </div>
                         <div>
-                          <p className="text-xs font-medium text-emerald-800">Mensualité estimée</p>
+                          <p className="text-xs font-medium text-emerald-800">Mensualitï¿½ estimï¿½e</p>
                           {/* Quick calc */}
                           <p className="font-display text-xl font-extrabold text-emerald-700">
                             {(() => {
                               const tin = scenario.segment === 'personal' ? 5.5 : 4.2;
                               const r = tin / 100 / 12;
                               const pmt = scenario.amount * r * Math.pow(1 + r, scenario.months) / (Math.pow(1 + r, scenario.months) - 1);
-                              return pmt.toFixed(0).replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ' €';
+                              return pmt.toFixed(0).replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ' ï¿½';
                             })()}/mois
                           </p>
                         </div>
@@ -378,7 +378,7 @@ Bonjour, j'ai fait cette simulation et je souhaite être contacté pour avancer su
               to="/simulador"
               className="inline-flex items-center justify-center gap-2 rounded-2xl border-2 border-blue-500 bg-white px-6 py-3.5 text-base font-bold text-blue-700 hover:bg-blue-50 transition-all"
             >
-              <span>Accéder au simulateur complet</span>
+              <span>Accï¿½der au simulateur complet</span>
               <ArrowRight className="h-5 w-5" />
             </Link>
           </div>
@@ -386,7 +386,7 @@ Bonjour, j'ai fait cette simulation et je souhaite être contacté pour avancer su
       </section>
 
       {/* ================================================================
-          3. WHATSAPP MODAL - Pattern pré-rempli
+          3. WHATSAPP MODAL - Pattern prï¿½-rempli
           ================================================================ */}
       {showWhatsAppModal && (
         <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-4 bg-black/50 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="whatsapp-modal-title">
@@ -399,9 +399,9 @@ Bonjour, j'ai fait cette simulation et je souhaite être contacté pour avancer su
                 </div>
                 <div>
                   <h3 id="whatsapp-modal-title" className="font-display text-lg font-bold text-[#0A2540]">
-                    Prêt à envoyer
+                    Prï¿½t ï¿½ envoyer
                   </h3>
-                  <p className="text-xs text-slate-500">Message pré-rempli pour votre conseiller</p>
+                  <p className="text-xs text-slate-500">Message prï¿½-rempli pour votre conseiller</p>
                 </div>
               </div>
               <button
@@ -451,16 +451,16 @@ Bonjour, j'ai fait cette simulation et je souhaite être contacté pour avancer su
       )}
 
       {/* ================================================================
-          4. QUESTIONS FRÉQUENTES - Accordéon mobile
+          4. QUESTIONS FRï¿½QUENTES - Accordï¿½on mobile
           ================================================================ */}
       <section className="py-16 px-5 bg-white border-y border-slate-100" aria-labelledby="faq-title">
         <div className="max-w-md mx-auto">
           <div className="text-center mb-10">
             <span className="inline-block rounded-full bg-blue-50 px-3 py-1 text-xs font-bold uppercase tracking-wider text-blue-700 mb-3">
-              Questions fréquentes
+              Questions frï¿½quentes
             </span>
             <h2 id="faq-title" className="font-display text-2xl font-extrabold text-[#0A2540]">
-              Réponses rapides à vos doutes
+              Rï¿½ponses rapides ï¿½ vos doutes
             </h2>
           </div>
 
@@ -496,7 +496,7 @@ Bonjour, j'ai fait cette simulation et je souhaite être contacté pour avancer su
       </section>
 
       {/* ================================================================
-          5. TÉMOIGNAGES - Carousel mobile simple
+          5. Tï¿½MOIGNAGES - Carousel mobile simple
           ================================================================ */}
       <section className="py-16 px-5 bg-slate-50" aria-labelledby="testimonials-title">
         <div className="max-w-md mx-auto">
@@ -555,7 +555,7 @@ Bonjour, j'ai fait cette simulation et je souhaite être contacté pour avancer su
                       ? 'bg-blue-600 w-8'
                       : 'bg-slate-300 hover:bg-slate-400'
                   }`}
-                  aria-label={`Témoignage ${index + 1}`}
+                  aria-label={`Tï¿½moignage ${index + 1}`}
                   aria-current={testimonialIndex === index ? 'true' : 'false'}
                 />
               ))}
@@ -595,12 +595,12 @@ Bonjour, j'ai fait cette simulation et je souhaite être contacté pour avancer su
             <Link to="/contacto" className="hover:text-white transition-colors">Contact</Link>
             <Link to="/ventajas" className="hover:text-white transition-colors">Avantages</Link>
             <Link to="/opiniones" className="hover:text-white transition-colors">Avis</Link>
-            <Link to="/legal" className="hover:text-white transition-colors">Mentions légales</Link>
+            <Link to="/legal" className="hover:text-white transition-colors">Mentions lï¿½gales</Link>
           </nav>
 
           {/* Copyright */}
           <p className="text-[11px] text-slate-500">
-            © 2025 Prestamo Nova. Intermédiaire de crédit enregistré. Banque de España.
+            ï¿½ 2025 Prestamo Nova. Intermï¿½diaire de crï¿½dit enregistrï¿½. Banque de Espaï¿½a.
           </p>
         </div>
       </footer>
