@@ -181,7 +181,7 @@ export const Navbar: React.FC = () => {
             onClick={() => setMobileOpen((v) => !v)}
             aria-label={mobileOpen ? 'Cerrar menú' : 'Abrir menú de navegación'}
             aria-expanded={mobileOpen}
-            className="inline-flex h-11 w-11 items-center justify-center rounded-2xl bg-white text-[#040D1A] shadow-sm ring-1 ring-black/5 transition-all hover:bg-[#E8F8F4] cursor-pointer"
+            className="inline-flex h-11 w-11 items-center justify-center rounded-2xl bg-white text-[#040D1A] shadow-sm ring-1 ring-black/5 transition-all hover:bg-[#E8F8F4] cursor-pointer lg:hidden"
           >
             {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
