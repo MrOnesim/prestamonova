@@ -457,3 +457,5 @@ export const SimulatorPage: React.FC<SimulatorPageProps> = ({ onOpenApply }) => 
     </div>
   );
 };
+
+export default SimulatorPage;

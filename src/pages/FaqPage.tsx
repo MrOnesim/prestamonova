@@ -277,3 +277,5 @@ export const FaqPage: React.FC<FaqPageProps> = ({ onOpenApply }) => {
     </div>
   );
 };
+
+export default FaqPage;

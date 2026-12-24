@@ -513,3 +513,5 @@ export const BusinessLoansPage: React.FC<BusinessLoansPageProps> = ({
     </div>
   );
 };
+
+export default BusinessLoansPage;

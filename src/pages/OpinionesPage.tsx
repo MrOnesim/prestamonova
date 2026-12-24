@@ -154,3 +154,5 @@ export const OpinionesPage: React.FC<OpinionesPageProps> = ({ onOpenApply }) => 
     </div>
   );
 };
+
+export default OpinionesPage;

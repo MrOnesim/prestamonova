@@ -473,3 +473,5 @@ export const PersonalLoansPage: React.FC<PersonalLoansPageProps> = ({
     </div>
   );
 };
+
+export default PersonalLoansPage;

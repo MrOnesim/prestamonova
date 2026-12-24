@@ -173,3 +173,5 @@ export const VentajasPage: React.FC<VentajasPageProps> = ({ onOpenApply }) => {
     </div>
   );
 };
+
+export default VentajasPage;

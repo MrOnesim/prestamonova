@@ -48,6 +48,17 @@ function AppShell() {
   const location = useLocation();
   const isAdminRoute = location.pathname.startsWith('/admin');
 
+  // Support legacy hash URLs (e.g. /#/admin): rewrite them to real paths
+  // so bookmarks like https://.../#/admin keep working with BrowserRouter.
+  useEffect(() => {
+    const h = window.location.hash;
+    if (h.startsWith('#/')) {
+      const target = h.slice(1) + window.location.search;
+      window.history.replaceState(null, '', target);
+      window.dispatchEvent(new PopStateEvent('popstate'));
+    }
+  }, []);
+
   // Modals
   const [applyOpen, setApplyOpen] = useState<boolean>(false);
   const [amortizationOpen, setAmortizationOpen] = useState<boolean>(false);

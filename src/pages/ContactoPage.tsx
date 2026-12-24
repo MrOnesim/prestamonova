@@ -317,3 +317,5 @@ export const ContactoPage: React.FC = () => {
     </div>
   );
 };
+
+export default ContactoPage;

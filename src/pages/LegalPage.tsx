@@ -147,3 +147,5 @@ export const LegalPage: React.FC = () => {
     </div>
   );
 };
+
+export default LegalPage;
