@@ -1,18 +1,9 @@
-import { useEffect, useState } from 'react';
-import { HashRouter, Routes, Route, useLocation } from 'react-router-dom';
+import { useEffect, useState, Suspense, lazy } from 'react';
+import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom';
 import { Navbar } from './components/Navbar';
 import { Footer } from './components/Footer';
 import { ScrollToTop } from './components/ScrollToTop';
 import { HomePage } from './pages/HomePage';
-import { PersonalLoansPage } from './pages/PersonalLoansPage';
-import { BusinessLoansPage } from './pages/BusinessLoansPage';
-import { SimulatorPage } from './pages/SimulatorPage';
-import { VentajasPage } from './pages/VentajasPage';
-import { OpinionesPage } from './pages/OpinionesPage';
-import { FaqPage } from './pages/FaqPage';
-import { ContactoPage } from './pages/ContactoPage';
-import { LegalPage } from './pages/LegalPage';
-import { AdminPage } from './pages/AdminPage';
 import { LoanApplicationModal } from './components/LoanApplicationModal';
 import { FloatingWhatsApp } from './components/FloatingWhatsApp';
 import {
@@ -26,14 +17,26 @@ import {
   LoanSegment,
 } from './data/loanData';
 
+const PersonalLoansPage = lazy(() => import('./pages/PersonalLoansPage'));
+const BusinessLoansPage = lazy(() => import('./pages/BusinessLoansPage'));
+const SimulatorPage = lazy(() => import('./pages/SimulatorPage'));
+const VentajasPage = lazy(() => import('./pages/VentajasPage'));
+const OpinionesPage = lazy(() => import('./pages/OpinionesPage'));
+const FaqPage = lazy(() => import('./pages/FaqPage'));
+const ContactoPage = lazy(() => import('./pages/ContactoPage'));
+const LegalPage = lazy(() => import('./pages/LegalPage'));
+const AdminPage = lazy(() => import('./pages/AdminPage'));
+
 const STORAGE_KEY = 'prestamonova_applications_v2';
 
 export function App() {
   return (
-    <HashRouter>
+    <BrowserRouter>
       <ScrollToTop />
-      <AppShell />
-    </HashRouter>
+      <Suspense fallback={<div className="min-h-[400px] flex items-center justify-center">Cargando...</div>}>
+        <AppShell />
+      </Suspense>
+    </BrowserRouter>
   );
 }
 
