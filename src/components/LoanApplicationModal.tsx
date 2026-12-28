@@ -368,7 +368,7 @@ export const LoanApplicationModal: React.FC<LoanApplicationModalProps> = ({
 
     const fullData: FullLoanFormData = {
       reference: `PN-2026-${randomNum}`,
-      createdAt: `Hoy, ${timeStr}h`,
+      createdAt: now.toISOString(),
       segment,
       profileLabel: activeProfile.label,
       purposeLabel: selectedPurpose.label,

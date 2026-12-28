@@ -545,6 +545,18 @@ export const AdminPage: React.FC = () => {
     }
   }, [authorized]);
 
+  // Recharge automatiquement quand un nouveau formulaire est enregistré
+  // depuis un autre onglet (ex. le formulaire client).
+  useEffect(() => {
+    const onStorage = (e: StorageEvent) => {
+      if (e.key === 'prestamonova_admin_submissions_v1') {
+        refresh();
+      }
+    };
+    window.addEventListener('storage', onStorage);
+    return () => window.removeEventListener('storage', onStorage);
+  }, []);
+
   // Debounce search
   useEffect(() => {
     const t = window.setTimeout(() => setDebouncedSearch(search), 180);
