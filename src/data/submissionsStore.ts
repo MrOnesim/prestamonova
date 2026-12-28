@@ -172,7 +172,7 @@ export async function updateSubmission(
   id: string,
   patch: Partial<Pick<AdminSubmission, 'status' | 'adminNotes' | 'marketing'>>
 ): Promise<void> {
-  await apiFetch(`/${encodeURIComponent(id)}`, {
+  await apiFetch(`?id=${encodeURIComponent(id)}`, {
     method: 'PATCH',
     headers: adminHeaders(),
     body: JSON.stringify(patch),
@@ -180,7 +180,7 @@ export async function updateSubmission(
 }
 
 export async function deleteSubmission(id: string): Promise<void> {
-  await apiFetch(`/${encodeURIComponent(id)}`, {
+  await apiFetch(`?id=${encodeURIComponent(id)}`, {
     method: 'DELETE',
     headers: adminHeaders(),
   });
