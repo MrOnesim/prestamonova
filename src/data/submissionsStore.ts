@@ -96,28 +96,41 @@ export function hasAdminSession(): boolean {
 }
 
 /* ------------------------- Lectura / escritura ---------------------- */
+/*  Ahora las solicitudes se guardan en Neon Postgres a través de las   */
+/*  funciones serverless /api/submissions (ver carpeta api/ y server/). */
 
-export function getSubmissions(): AdminSubmission[] {
-  try {
-    const raw = localStorage.getItem(STORAGE_KEY);
-    if (!raw) return [];
-    const parsed = JSON.parse(raw);
-    return Array.isArray(parsed) ? (parsed as AdminSubmission[]) : [];
-  } catch {
-    return [];
-  }
+const API_BASE = '/api/submissions';
+
+function adminHeaders(): Record<string, string> {
+  return {
+    'content-type': 'application/json',
+    'x-admin-passcode': ADMIN_PASSCODE,
+  };
 }
 
-function persistAll(list: AdminSubmission[]): void {
-  try {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
-  } catch {
-    // Ignorar errores de almacenamiento
+async function apiFetch<T>(path: string, init?: RequestInit): Promise<T> {
+  const res = await fetch(`${API_BASE}${path}`, init);
+  if (!res.ok) {
+    let message = `Error ${res.status}`;
+    try {
+      const body = (await res.json()) as { error?: string };
+      if (body.error) message = body.error;
+    } catch {
+      // El cuerpo no era JSON
+    }
+    throw new Error(message);
   }
+  return (await res.json()) as T;
 }
 
-export function saveSubmission(data: FullLoanFormData): AdminSubmission {
-  const list = getSubmissions();
+export async function getSubmissions(): Promise<AdminSubmission[]> {
+  const body = await apiFetch<{ submissions: AdminSubmission[] }>('', {
+    headers: adminHeaders(),
+  });
+  return Array.isArray(body.submissions) ? body.submissions : [];
+}
+
+export async function saveSubmission(data: FullLoanFormData): Promise<AdminSubmission> {
   const documents: DocumentEntry[] = data.docs
     ? (Object.entries(data.docs) as [DocumentEntry['kind'], string | { name: string; dataUrl: string; type: string }][])
         .filter(([, val]) => Boolean(val))
@@ -135,7 +148,7 @@ export function saveSubmission(data: FullLoanFormData): AdminSubmission {
         })
     : [];
 
-  const submission: AdminSubmission = {
+  const submission: Omit<AdminSubmission, 'id'> & { id?: string } = {
     ...data,
     id: `adm_${Date.now()}_${Math.floor(Math.random() * 10000)}`,
     documents,
@@ -146,23 +159,81 @@ export function saveSubmission(data: FullLoanFormData): AdminSubmission {
     whatsappText: generateLoanWhatsappText(data),
   };
 
-  persistAll([submission, ...list]);
-  return submission;
+  await apiFetch('', {
+    method: 'POST',
+    headers: { 'content-type': 'application/json' },
+    body: JSON.stringify(submission),
+  });
+
+  return submission as AdminSubmission;
 }
 
-export function updateSubmission(
+export async function updateSubmission(
   id: string,
   patch: Partial<Pick<AdminSubmission, 'status' | 'adminNotes' | 'marketing'>>
-): void {
-  persistAll(getSubmissions().map((s) => (s.id === id ? { ...s, ...patch } : s)));
+): Promise<void> {
+  await apiFetch(`/${encodeURIComponent(id)}`, {
+    method: 'PATCH',
+    headers: adminHeaders(),
+    body: JSON.stringify(patch),
+  });
 }
 
-export function deleteSubmission(id: string): void {
-  persistAll(getSubmissions().filter((s) => s.id !== id));
+export async function deleteSubmission(id: string): Promise<void> {
+  await apiFetch(`/${encodeURIComponent(id)}`, {
+    method: 'DELETE',
+    headers: adminHeaders(),
+  });
 }
 
-export function clearAllSubmissions(): void {
-  persistAll([]);
+export async function clearAllSubmissions(): Promise<void> {
+  await apiFetch('?all=1', {
+    method: 'DELETE',
+    headers: adminHeaders(),
+  });
+}
+
+/* ---------- Migración única desde el antiguo localStorage ---------- */
+
+const MIGRATION_KEY = 'prestamonova_admin_migrated_v1';
+
+/**
+ * Si existen solicitudes del antiguo almacenamiento local (previo a Neon),
+ * las envía a la base de datos una sola vez y limpia el localStorage.
+ */
+export async function migrateLocalSubmissionsOnce(): Promise<number> {
+  try {
+    if (localStorage.getItem(MIGRATION_KEY)) return 0;
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) {
+      localStorage.setItem(MIGRATION_KEY, '1');
+      return 0;
+    }
+    const parsed = JSON.parse(raw);
+    if (!Array.isArray(parsed) || parsed.length === 0) {
+      localStorage.setItem(MIGRATION_KEY, '1');
+      return 0;
+    }
+    let sent = 0;
+    for (const item of parsed as AdminSubmission[]) {
+      try {
+        await apiFetch('', {
+          method: 'POST',
+          headers: { 'content-type': 'application/json' },
+          body: JSON.stringify(item),
+        });
+        sent += 1;
+      } catch {
+        // Si falla una, se reintentará en la próxima carga
+        return sent;
+      }
+    }
+    localStorage.removeItem(STORAGE_KEY);
+    localStorage.setItem(MIGRATION_KEY, '1');
+    return sent;
+  } catch {
+    return 0;
+  }
 }
 
 /* --------------------------- Estadísticas -------------------------- */

@@ -404,12 +404,11 @@ export const LoanApplicationModal: React.FC<LoanApplicationModalProps> = ({
     setSubmittedWhatsappText(waText);
     setSubmittedWhatsappUrl(waUrl);
 
-    // Register the full submission so the admin dashboard can review it
-    try {
-      saveSubmission(fullData);
-    } catch {
-      // El almacenamiento local no bloquea el envío por WhatsApp
-    }
+    // Registra la solicitud en la base de datos (Neon) para que el panel
+    // administrativo pueda revisarla. No bloquea el envío por WhatsApp.
+    void saveSubmission(fullData).catch(() => {
+      // Un fallo de red no debe bloquear el envío por WhatsApp
+    });
 
     // Automatically trigger WhatsApp opening
     try {

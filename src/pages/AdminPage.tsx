@@ -35,6 +35,7 @@ import {
   clearAllSubmissions,
   computeStats,
   deleteSubmission,
+  migrateLocalSubmissionsOnce,
   exportSubmissionsCsv,
   formatAdminDate,
   getSubmissions,
@@ -533,29 +534,31 @@ export const AdminPage: React.FC = () => {
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [confirmClear, setConfirmClear] = useState(false);
 
-  const refresh = () => {
+  const [loadError, setLoadError] = useState<string | null>(null);
+
+  const refresh = async () => {
     setLoading(true);
-    setSubmissions(getSubmissions());
-    window.setTimeout(() => setLoading(false), 350);
+    setLoadError(null);
+    try {
+      const list = await getSubmissions();
+      setSubmissions(list);
+    } catch (err) {
+      setLoadError(
+        err instanceof Error ? err.message : 'No se pudo cargar las solicitudes'
+      );
+    } finally {
+      window.setTimeout(() => setLoading(false), 250);
+    }
   };
 
   useEffect(() => {
-    if (authorized) {
-      setSubmissions(getSubmissions());
-    }
+    if (!authorized) return;
+    // Migra (una sola vez) cualquier solicitud antigua guardada en localStorage
+    void migrateLocalSubmissionsOnce()
+      .catch(() => 0)
+      .finally(() => void refresh());
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [authorized]);
-
-  // Recharge automatiquement quand un nouveau formulaire est enregistré
-  // depuis un autre onglet (ex. le formulaire client).
-  useEffect(() => {
-    const onStorage = (e: StorageEvent) => {
-      if (e.key === 'prestamonova_admin_submissions_v1') {
-        refresh();
-      }
-    };
-    window.addEventListener('storage', onStorage);
-    return () => window.removeEventListener('storage', onStorage);
-  }, []);
 
   // Debounce search
   useEffect(() => {
@@ -687,13 +690,22 @@ export const AdminPage: React.FC = () => {
         <div className="flex items-start gap-2.5 rounded-2xl border border-amber-200 bg-amber-50 p-4 text-xs text-amber-900">
           <ShieldAlert className="mt-0.5 h-4 w-4 shrink-0" />
           <p>
-            <strong>Modo demostración local:</strong> esta área lee los formularios
-            guardados en el navegador del dispositivo. Para ver las solicitudes de todos
-            los visitantes desde cualquier lugar es necesario conectar un backend seguro
-            (por ejemplo una tabla protegida con autenticación). Los documentos adjuntos
-            no se suben al servidor.
+            <strong>Conectado a Neon (Postgres):</strong> esta área muestra las
+            solicitudes de todos los visitantes, guardadas de forma centralizada en la
+            base de datos. El acceso requiere el código de administrador. Los documentos
+            adjuntos se almacenan junto con la solicitud.
           </p>
         </div>
+
+        {loadError && (
+          <div className="flex items-start gap-2.5 rounded-2xl border border-rose-200 bg-rose-50 p-4 text-xs text-rose-800">
+            <ShieldAlert className="mt-0.5 h-4 w-4 shrink-0" />
+            <p>
+              <strong>Error al cargar las solicitudes:</strong> {loadError}. Revisa la
+              conexión con la base de datos (DATABASE_URL) y vuelve a intentarlo.
+            </p>
+          </div>
+        )}
 
         {/* Stats */}
         <section className="grid grid-cols-2 gap-4 lg:grid-cols-5">
@@ -914,8 +926,8 @@ export const AdminPage: React.FC = () => {
                 Vaciar el registro de solicitudes
               </h3>
               <p className="mt-0.5 text-xs text-slate-500">
-                Elimina permanentemente todos los expedientes guardados en este
-                dispositivo. Exporta el CSV antes si necesitas conservarlos.
+                Elimina permanentemente todos los expedientes guardados en la base
+                de datos. Exporta el CSV antes si necesitas conservarlos.
               </p>
             </div>
             <button
@@ -925,9 +937,18 @@ export const AdminPage: React.FC = () => {
                   setConfirmClear(true);
                   return;
                 }
-                clearAllSubmissions();
-                setSubmissions([]);
-                setConfirmClear(false);
+                clearAllSubmissions()
+                  .then(() => {
+                    setSubmissions([]);
+                    setConfirmClear(false);
+                  })
+                  .catch((err) =>
+                    setLoadError(
+                      err instanceof Error
+                        ? err.message
+                        : 'No se pudo vaciar el registro'
+                    )
+                  );
               }}
               className="inline-flex items-center gap-1.5 rounded-xl bg-rose-50 px-4 py-2.5 text-xs font-bold text-rose-700 hover:bg-rose-100 transition-colors cursor-pointer"
             >
@@ -946,16 +967,31 @@ export const AdminPage: React.FC = () => {
           submission={selected}
           onClose={() => setSelectedId(null)}
           onStatusChange={(id, status) => {
-            updateSubmission(id, { status });
-            setSubmissions(getSubmissions());
+            updateSubmission(id, { status })
+              .then(refresh)
+              .catch((err) =>
+                setLoadError(
+                  err instanceof Error ? err.message : 'Error al actualizar'
+                )
+              );
           }}
           onNotesSave={(id, notes) => {
-            updateSubmission(id, { adminNotes: notes });
-            setSubmissions(getSubmissions());
+            updateSubmission(id, { adminNotes: notes })
+              .then(refresh)
+              .catch((err) =>
+                setLoadError(
+                  err instanceof Error ? err.message : 'Error al actualizar'
+                )
+              );
           }}
           onDelete={(id) => {
-            deleteSubmission(id);
-            setSubmissions(getSubmissions());
+            deleteSubmission(id)
+              .then(refresh)
+              .catch((err) =>
+                setLoadError(
+                  err instanceof Error ? err.message : 'Error al eliminar'
+                )
+              );
           }}
         />
       )}
