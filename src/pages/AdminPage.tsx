@@ -213,6 +213,27 @@ const DetailModal: React.FC<DetailModalProps> = ({
     window.setTimeout(() => setCopiedText(false), 2200);
   };
 
+  // Télécharge un document stocké en data:URL via un blob — méthode fiable
+  // dans tous les navigateurs (certains bloquent les liens data:).
+  const downloadDataUrl = (dataUrl: string, fileName: string) => {
+    fetch(dataUrl)
+      .then((r) => r.blob())
+      .then((blob) => {
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = fileName;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        window.setTimeout(() => URL.revokeObjectURL(url), 4000);
+      })
+      .catch(() => {
+        // En dernier recours, ouverture directe
+        window.open(dataUrl, '_blank');
+      });
+  };
+
   const row = (label: string, value: React.ReactNode) => (
     <div className="flex flex-col gap-0.5 border-b border-slate-100 py-2 sm:flex-row sm:items-start sm:justify-between sm:gap-4">
       <span className="text-[11px] font-semibold uppercase tracking-wider text-slate-400">
@@ -411,14 +432,14 @@ const DetailModal: React.FC<DetailModalProps> = ({
                         </div>
                       )}
                       {!isImage && d.dataUrl && (
-                        <a
-                          href={d.dataUrl}
-                          download={d.fileName}
-                          className="inline-flex items-center gap-1.5 rounded-lg border border-emerald-300 bg-white px-3 py-1.5 text-[11px] font-bold text-emerald-800 hover:bg-emerald-50"
+                        <button
+                          type="button"
+                          onClick={() => downloadDataUrl(d.dataUrl as string, d.fileName)}
+                          className="inline-flex items-center gap-1.5 rounded-lg border border-emerald-300 bg-white px-3 py-1.5 text-[11px] font-bold text-emerald-800 hover:bg-emerald-50 cursor-pointer"
                         >
                           <Download className="h-3.5 w-3.5" />
                           <span>Descargar {d.fileName}</span>
-                        </a>
+                        </button>
                       )}
                     </li>
                   );
