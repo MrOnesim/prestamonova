@@ -130,7 +130,9 @@ export async function getSubmissions(): Promise<AdminSubmission[]> {
   return Array.isArray(body.submissions) ? body.submissions : [];
 }
 
-export async function saveSubmission(data: FullLoanFormData): Promise<AdminSubmission> {
+export async function saveSubmission(
+  data: FullLoanFormData
+): Promise<AdminSubmission & { failedDocuments: DocumentEntry['kind'][] }> {
   const documents: DocumentEntry[] = data.docs
     ? (Object.entries(data.docs) as [DocumentEntry['kind'], string | { name: string; dataUrl: string; type: string }][])
         .filter(([, val]) => Boolean(val))
@@ -168,9 +170,14 @@ export async function saveSubmission(data: FullLoanFormData): Promise<AdminSubmi
   });
 
   // 2) Puis chaque pièce jointe dans sa propre requête.
-  await Promise.all(
+  //    En cas d'échec, on n'interrompt pas l'envoi mais on signale les
+  //    documents concernés pour afficher un avertissement à l'utilisateur.
+  const results = await Promise.allSettled(
     documents.map((entry) => uploadSubmissionDocument(id, entry))
   );
+  const failedDocuments = documents
+    .filter((_, i) => results[i].status === 'rejected')
+    .map((d) => d.kind);
 
   return {
     ...data,
@@ -181,6 +188,7 @@ export async function saveSubmission(data: FullLoanFormData): Promise<AdminSubmi
     marketing: true,
     whatsappUrl: generateLoanWhatsappUrl(data),
     whatsappText: generateLoanWhatsappText(data),
+    failedDocuments,
   };
 }
 

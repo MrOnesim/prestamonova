@@ -243,6 +243,8 @@ export const LoanApplicationModal: React.FC<LoanApplicationModalProps> = ({
   const [submittedWhatsappText, setSubmittedWhatsappText] = useState('');
   const [copiedRef, setCopiedRef] = useState(false);
   const [copiedMessage, setCopiedMessage] = useState(false);
+  // Avertissement si une pièce jointe n'a pas pu être enregistrée
+  const [docWarning, setDocWarning] = useState(false);
 
   // Sync loan values with the simulator each time the modal opens
   useEffect(() => {
@@ -255,6 +257,7 @@ export const LoanApplicationModal: React.FC<LoanApplicationModalProps> = ({
     setMonths(initialMonths);
     setSubmittedRecord(null);
     setErrorMsg('');
+    setDocWarning(false);
     setAcceptPrivacy(false);
     setAcceptMarketing(false);
     setComments('');
@@ -487,9 +490,15 @@ export const LoanApplicationModal: React.FC<LoanApplicationModalProps> = ({
 
     // Registra la solicitud en la base de datos (Neon) para que el panel
     // administrativo pueda revisarla. No bloquea el envío por WhatsApp.
-    void saveSubmission(fullData).catch(() => {
-      // Un fallo de red no debe bloquear el envío por WhatsApp
-    });
+    void saveSubmission(fullData)
+      .then((res) => {
+        if (res.failedDocuments.length > 0) {
+          setDocWarning(true);
+        }
+      })
+      .catch(() => {
+        // Un fallo de red no debe bloquear el envío por WhatsApp
+      });
 
     // Automatically trigger WhatsApp opening
     try {
@@ -534,6 +543,7 @@ export const LoanApplicationModal: React.FC<LoanApplicationModalProps> = ({
     setSubmittedWhatsappText('');
     setStep(1);
     setErrorMsg('');
+    setDocWarning(false);
     onClose();
   };
 
@@ -666,6 +676,14 @@ export const LoanApplicationModal: React.FC<LoanApplicationModalProps> = ({
                   de <strong>24 horas</strong>.
                 </p>
               </div>
+
+              {docWarning && (
+                <div className="mx-auto max-w-md rounded-2xl border border-amber-300 bg-amber-50 p-3.5 text-left text-xs leading-relaxed text-amber-900">
+                  <strong>⚠️ Atención:</strong> alguna(s) de tus piezas adjuntas no ha
+                  podido guardarse automáticamente. Por favor, envíala(s) también por
+                  WhatsApp o e-mail para que podamos estudiar tu expediente sin demora.
+                </div>
+              )}
 
               <div className="mx-auto max-w-md rounded-2xl border border-blue-200 bg-blue-50/50 p-4">
                 <div className="text-xs font-semibold uppercase tracking-wider text-slate-500">
