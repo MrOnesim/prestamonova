@@ -202,6 +202,8 @@ const DetailModal: React.FC<DetailModalProps> = ({
   const [notes, setNotes] = useState(submission.adminNotes);
   const [savedNotes, setSavedNotes] = useState(false);
   const [copiedText, setCopiedText] = useState(false);
+  // Lightbox : agrandit une pièce jointe image sans quitter la page
+  const [zoomedDoc, setZoomedDoc] = useState<{ name: string; dataUrl: string } | null>(null);
   const isBusiness = submission.segment === 'empresa';
   const meta = getStatusMeta(submission.status);
 
@@ -389,18 +391,23 @@ const DetailModal: React.FC<DetailModalProps> = ({
                       </div>
                       {isImage && d.dataUrl && (
                         <div className="flex items-center justify-center">
-                          <a
-                            href={d.dataUrl}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="inline-block max-w-full rounded-lg border border-emerald-200 bg-white p-1 shadow-sm"
+                          <button
+                            type="button"
+                            onClick={() =>
+                              setZoomedDoc({ name: d.fileName, dataUrl: d.dataUrl as string })
+                            }
+                            className="group relative inline-block max-w-full overflow-hidden rounded-lg border border-emerald-200 bg-white p-1 shadow-sm cursor-zoom-in"
+                            title="Cliquez pour agrandir"
                           >
                             <img
                               src={d.dataUrl}
                               alt={d.fileName}
-                              className="max-h-48 max-w-full rounded-md object-contain"
+                              className="max-h-48 max-w-full rounded-md object-contain transition-transform group-hover:scale-[1.03]"
                             />
-                          </a>
+                            <span className="absolute bottom-1.5 right-1.5 rounded bg-slate-900/70 px-1.5 py-0.5 text-[10px] font-bold text-white opacity-0 transition-opacity group-hover:opacity-100">
+                              Agrandir
+                            </span>
+                          </button>
                         </div>
                       )}
                       {!isImage && d.dataUrl && (
@@ -420,7 +427,7 @@ const DetailModal: React.FC<DetailModalProps> = ({
             )}
             <p className="mt-2 text-[11px] leading-relaxed text-slate-400">
               {submission.documents.some((d) => d.dataUrl)
-                ? 'Haz clic en la imagen para abrirla en una nueva pestaña, o descarga los PDF con el botón correspondiente. Los archivos se guardan de forma segura junto a la solicitud.'
+                ? 'Haz clic en la imagen para verla en grande, o descarga los PDF con el botón correspondiente. Los archivos se guardan de forma segura junto a la solicitud.'
                 : 'El cliente aún no ha adjuntado archivos. Solicítale los documentos por WhatsApp o e-mail.'}
             </p>
           </div>
@@ -525,6 +532,35 @@ const DetailModal: React.FC<DetailModalProps> = ({
           </button>
         </div>
       </div>
+
+      {/* Lightbox : visionneuse plein écran des pièces jointes image */}
+      {zoomedDoc && (
+        <div
+          className="fixed inset-0 z-[90] flex flex-col items-center justify-center bg-slate-950/90 p-4 backdrop-blur-sm"
+          onClick={() => setZoomedDoc(null)}
+          role="dialog"
+          aria-modal="true"
+        >
+          <div className="mb-3 flex items-center gap-3">
+            <span className="text-xs font-bold text-white">
+              {zoomedDoc.name}
+            </span>
+            <button
+              type="button"
+              onClick={() => setZoomedDoc(null)}
+              className="rounded-lg bg-white/10 px-3 py-1.5 text-xs font-bold text-white hover:bg-white/20 cursor-pointer"
+            >
+              Fermer ✕
+            </button>
+          </div>
+          <img
+            src={zoomedDoc.dataUrl}
+            alt={zoomedDoc.name}
+            className="max-h-[82vh] max-w-full rounded-xl object-contain shadow-2xl"
+            onClick={(e) => e.stopPropagation()}
+          />
+        </div>
+      )}
     </div>
   );
 };
