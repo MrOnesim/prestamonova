@@ -33,7 +33,6 @@ export const ContactoPage: React.FC = () => {
       `💬 *Consulta:*`,
       message.trim(),
       `━━━━━━━━━━━━━━━━━━━━`,
-      `_Enviado desde la página de contacto de prestamonova.com_`,
     ];
 
     const waUrl = `https://wa.me/${CONTACT.phoneRaw}?text=${encodeURIComponent(lines.join('\n'))}`;

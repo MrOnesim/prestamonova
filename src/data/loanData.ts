@@ -845,7 +845,6 @@ export function generateLoanWhatsappText(data: FullLoanFormData): string {
       : []),
     ``,
     `━━━━━━━━━━━━━━━━━━━━`,
-    `_Enviado desde el formulario oficial prestamonova.com_`,
   ];
 
   return lines.join('\n');

@@ -48,7 +48,6 @@ export const TestimonialsFaqContact: React.FC<TestimonialsFaqContactProps> = ({
       `💬 *Consulta:*`,
       contactMessage.trim(),
       `━━━━━━━━━━━━━━━━━━━━`,
-      `_Enviado desde el sitio web prestamonova.com_`,
     ];
 
     const waUrl = `https://wa.me/${CONTACT.phoneRaw}?text=${encodeURIComponent(waLines.join('\n'))}`;
@@ -174,7 +173,7 @@ export const TestimonialsFaqContact: React.FC<TestimonialsFaqContactProps> = ({
         </div>
       </section>
 
-      {/* Final Conversion CTA Banner (Verbatim from prestamonova.com) */}
+      {/* Final Conversion CTA Banner */}
       <section className="px-4 py-6 sm:px-6 lg:px-8 bg-white">
         <div className="mx-auto max-w-7xl overflow-hidden rounded-3xl bg-gradient-to-r from-[#040D1A] via-[#0A1E35] to-blue-800 px-6 py-12 text-center text-white shadow-xl sm:px-12 sm:py-16">
           <h2 className="font-display text-2xl font-extrabold sm:text-4xl">
