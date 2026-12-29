@@ -38,6 +38,58 @@ import {
 import { saveSubmission } from '../data/submissionsStore';
 import { PURPOSE_ICONS } from './HeroSimulator';
 
+/* ------------------- Compression des pièces jointes ------------------- */
+
+// Les requêtes Vercel sont limitées à ~4,5 Mo : on garde une marge.
+const MAX_DOC_DATAURL_CHARS = 3_400_000;
+
+/**
+ * Compresse une image côté client (redimensionnement + JPEG) pour que
+ * les photos de téléphone puissent être envoyées avec la demande.
+ */
+async function compressImageFile(file: File): Promise<string> {
+  const fallback = await new Promise<string>((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = (event) => resolve(event.target?.result as string);
+    reader.onerror = () => reject(new Error('read error'));
+    reader.readAsDataURL(file);
+  });
+
+  try {
+    const bitmap = await createImageBitmap(file);
+    const maxSide = 1920;
+    let width = bitmap.width;
+    let height = bitmap.height;
+    const scale = Math.min(1, maxSide / Math.max(width, height));
+    width = Math.max(1, Math.round(width * scale));
+    height = Math.max(1, Math.round(height * scale));
+
+    const canvas = document.createElement('canvas');
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return fallback;
+
+    let quality = 0.85;
+    let dataUrl = fallback;
+    for (let attempt = 0; attempt < 6; attempt++) {
+      canvas.width = width;
+      canvas.height = height;
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 0, width, height);
+      ctx.drawImage(bitmap, 0, 0, width, height);
+      dataUrl = canvas.toDataURL('image/jpeg', quality);
+      if (dataUrl.length <= MAX_DOC_DATAURL_CHARS) break;
+      // Réduit encore la taille et la qualité
+      width = Math.max(1, Math.round(width * 0.8));
+      height = Math.max(1, Math.round(height * 0.8));
+      quality = Math.max(0.4, quality - 0.15);
+    }
+    if (typeof bitmap.close === 'function') bitmap.close();
+    return dataUrl;
+  } catch {
+    return fallback;
+  }
+}
+
 export const WhatsappIcon: React.FC<{ className?: string }> = ({
   className = 'h-5 w-5',
 }) => (
@@ -330,20 +382,49 @@ export const LoanApplicationModal: React.FC<LoanApplicationModalProps> = ({
 
   const handleFile = (key: DocKey, e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
-    if (file) {
-      // Limite de taille raisonnable pour localStorage (~5MB max par fichier)
-      if (file.size > 5 * 1024 * 1024) {
-        setErrorMsg(`El archivo "${file.name}" supera los 5 MB. Por favor, usa un archivo más pequeño.`);
-        return;
-      }
-      const reader = new FileReader();
-      reader.onload = (event) => {
-        const dataUrl = event.target?.result as string;
-        setDocs((prev) => ({ ...prev, [key]: { name: file.name, dataUrl, type: file.type } }));
-      };
-      reader.readAsDataURL(file);
-    }
     e.target.value = '';
+    if (!file) return;
+
+    void (async () => {
+      try {
+        // Les images sont compressées côté client : les photos de téléphone
+        // (3-8 Mo) passent sous ~300 Ko sans perte perceptible.
+        if (file.type.startsWith('image/') && file.type !== 'image/svg+xml') {
+          const dataUrl = await compressImageFile(file);
+          if (dataUrl.length > MAX_DOC_DATAURL_CHARS) {
+            setErrorMsg(
+              `Le fichier "${file.name}" est trop volumineux même après compression. Essaie avec une photo plus petite.`
+            );
+            return;
+          }
+          setDocs((prev) => ({
+            ...prev,
+            [key]: { name: file.name, dataUrl, type: 'image/jpeg' },
+          }));
+          return;
+        }
+
+        // Autres formats (PDF…) : lecture directe avec limite de taille
+        if (file.size * 1.4 > MAX_DOC_DATAURL_CHARS) {
+          setErrorMsg(
+            `Le fichier "${file.name}" dépasse la taille maximale (~2,5 Mo). Merci d'utiliser un fichier plus léger.`
+          );
+          return;
+        }
+        const dataUrl = await new Promise<string>((resolve, reject) => {
+          const reader = new FileReader();
+          reader.onload = (event) => resolve(event.target?.result as string);
+          reader.onerror = () => reject(new Error('read error'));
+          reader.readAsDataURL(file);
+        });
+        setDocs((prev) => ({
+          ...prev,
+          [key]: { name: file.name, dataUrl, type: file.type },
+        }));
+      } catch {
+        setErrorMsg("Impossible de lire le fichier. Réessaie avec un autre fichier.");
+      }
+    })();
   };
 
   const handleFinalSubmit = (e: React.FormEvent) => {

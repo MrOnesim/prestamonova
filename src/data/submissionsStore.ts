@@ -148,9 +148,33 @@ export async function saveSubmission(data: FullLoanFormData): Promise<AdminSubmi
         })
     : [];
 
-  const submission: Omit<AdminSubmission, 'id'> & { id?: string } = {
+  const id = `adm_${Date.now()}_${Math.floor(Math.random() * 10000)}`;
+
+  // 1) La demande d'abord (sans les fichiers : évite la limite de 4,5 MB
+  //    par requête de Vercel).
+  await apiFetch('', {
+    method: 'POST',
+    headers: { 'content-type': 'application/json' },
+    body: JSON.stringify({
+      ...data,
+      id,
+      documents: [],
+      status: 'recibida',
+      adminNotes: '',
+      marketing: true,
+      whatsappUrl: generateLoanWhatsappUrl(data),
+      whatsappText: generateLoanWhatsappText(data),
+    }),
+  });
+
+  // 2) Puis chaque pièce jointe dans sa propre requête.
+  await Promise.all(
+    documents.map((entry) => uploadSubmissionDocument(id, entry))
+  );
+
+  return {
     ...data,
-    id: `adm_${Date.now()}_${Math.floor(Math.random() * 10000)}`,
+    id,
     documents,
     status: 'recibida',
     adminNotes: '',
@@ -158,14 +182,21 @@ export async function saveSubmission(data: FullLoanFormData): Promise<AdminSubmi
     whatsappUrl: generateLoanWhatsappUrl(data),
     whatsappText: generateLoanWhatsappText(data),
   };
+}
 
-  await apiFetch('', {
-    method: 'POST',
-    headers: { 'content-type': 'application/json' },
-    body: JSON.stringify(submission),
-  });
-
-  return submission as AdminSubmission;
+/** Envoie une pièce jointe pour une demande existante. */
+export async function uploadSubmissionDocument(
+  id: string,
+  entry: DocumentEntry
+): Promise<void> {
+  await apiFetch(
+    `?id=${encodeURIComponent(id)}&doc=${encodeURIComponent(entry.kind)}`,
+    {
+      method: 'PATCH',
+      headers: adminHeaders(),
+      body: JSON.stringify(entry),
+    }
+  );
 }
 
 export async function updateSubmission(

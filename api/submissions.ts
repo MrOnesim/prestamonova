@@ -265,6 +265,42 @@ export default async function handler(
         return;
       }
 
+      /* ---- Subida de un documento individual (?doc=kind) ----
+         Permite adjuntar pièces una a una, evitando el límite de
+         tamaño de petición de Vercel (4,5 MB). */
+      const docKind = url.searchParams.get('doc');
+      if (docKind && method === 'PATCH') {
+        const entry = await readJsonBody<Record<string, unknown>>(req);
+        if (
+          !entry ||
+          typeof entry.kind !== 'string' ||
+          typeof entry.dataUrl !== 'string' ||
+          typeof entry.fileName !== 'string'
+        ) {
+          sendJson(res, 400, { error: 'Documento no válido' });
+          return;
+        }
+        const current = (await sql.query(
+          `select documents from submissions where id = $1`,
+          [id]
+        )) as unknown as Array<{ documents: unknown }>;
+        if (current.length === 0) {
+          sendJson(res, 404, { error: 'Solicitud no encontrada' });
+          return;
+        }
+        let docs: Record<string, unknown>[] = Array.isArray(current[0].documents)
+          ? (current[0].documents as Record<string, unknown>[])
+          : [];
+        docs = docs.filter((d) => d.kind !== docKind);
+        docs.push(entry);
+        await sql.query(
+          `update submissions set documents = $2::jsonb where id = $1`,
+          [id, JSON.stringify(docs)]
+        );
+        sendJson(res, 200, { documents: docs.length });
+        return;
+      }
+
       if (method === 'DELETE') {
         await sql.query(`delete from submissions where id = $1`, [id]);
         sendJson(res, 200, { deleted: id });

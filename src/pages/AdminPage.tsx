@@ -374,7 +374,8 @@ const DetailModal: React.FC<DetailModalProps> = ({
             ) : (
               <ul className="mt-2.5 space-y-2">
                 {submission.documents.map((d) => {
-                  const isImage = d.type?.startsWith('image/') && d.dataUrl;
+                  const hasFile = Boolean(d.dataUrl);
+                  const isImage = hasFile && d.type?.startsWith('image/');
                   return (
                     <li key={d.kind} className="space-y-2">
                       <div className="flex items-center justify-between gap-3 rounded-xl border border-emerald-200 bg-emerald-50/60 px-3 py-2 text-xs">
@@ -383,7 +384,7 @@ const DetailModal: React.FC<DetailModalProps> = ({
                           <span className="truncate">{d.kindLabel}: {d.fileName}</span>
                         </span>
                         <span className="shrink-0 text-[10px] font-bold uppercase text-emerald-700">
-                          {isImage ? 'Disponible' : 'Pendiente de recibir'}
+                          {hasFile ? 'Disponible' : 'Pendiente de recibir'}
                         </span>
                       </div>
                       {isImage && d.dataUrl && (
@@ -402,6 +403,16 @@ const DetailModal: React.FC<DetailModalProps> = ({
                           </a>
                         </div>
                       )}
+                      {!isImage && d.dataUrl && (
+                        <a
+                          href={d.dataUrl}
+                          download={d.fileName}
+                          className="inline-flex items-center gap-1.5 rounded-lg border border-emerald-300 bg-white px-3 py-1.5 text-[11px] font-bold text-emerald-800 hover:bg-emerald-50"
+                        >
+                          <Download className="h-3.5 w-3.5" />
+                          <span>Descargar {d.fileName}</span>
+                        </a>
+                      )}
                     </li>
                   );
                 })}
@@ -409,8 +420,8 @@ const DetailModal: React.FC<DetailModalProps> = ({
             )}
             <p className="mt-2 text-[11px] leading-relaxed text-slate-400">
               {submission.documents.some((d) => d.dataUrl)
-                ? 'Haz clic en la imagen para abrirla en una nueva pestaña. Los archivos se guardan localmente en el navegador.'
-                : 'Los archivos no se suben al servidor: el formulario solo registra el nombre del archivo. Solicita el documento al cliente por WhatsApp o e-mail.'}
+                ? 'Haz clic en la imagen para abrirla en una nueva pestaña, o descarga los PDF con el botón correspondiente. Los archivos se guardan de forma segura junto a la solicitud.'
+                : 'El cliente aún no ha adjuntado archivos. Solicítale los documentos por WhatsApp o e-mail.'}
             </p>
           </div>
 
